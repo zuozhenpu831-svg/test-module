@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热力学第一定律 · 基础模块C检测</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-light: #2980b9;
+    --accent: #e67e22;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --border: #dce1e6;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 32px 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+  .header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .header .subtitle { font-size: 0.9rem; opacity: 0.85; }
+  .header .school { font-size: 0.8rem; opacity: 0.65; margin-top: 8px; }
+
+  /* Entry screen */
+  .entry-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .entry-card p { margin-bottom: 16px; color: var(--text-light); font-size: 0.95rem; }
+  .entry-card input[type="text"] {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .entry-card input[type="text"]:focus { border-color: var(--primary-light); }
+  .entry-card .info-list {
+    text-align: left;
+    max-width: 360px;
+    margin: 20px auto;
+    font-size: 0.88rem;
+    color: var(--text-light);
+  }
+  .entry-card .info-list li { margin-bottom: 6px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 12px 36px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+    margin-top: 16px;
+  }
+  .btn-primary { background: var(--primary-light); }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-primary:disabled { background: #bdc3c7; cursor: not-allowed; }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: #d35400; }
+
+  /* Question cards */
+  .question-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--primary-light);
+  }
+  .question-card.correct { border-left-color: var(--success); }
+  .question-card.wrong { border-left-color: var(--danger); }
+
+  .q-number {
+    display: inline-block;
+    background: var(--primary-light);
+    color: #fff;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .q-type {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--primary-light);
+    background: rgba(41,128,185,0.1);
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 4px;
+  }
+  .q-header { margin-bottom: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+
+  .q-stem {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+
+  /* Radio options */
+  .options { list-style: none; }
+  .options li {
+    margin-bottom: 10px;
+  }
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.93rem;
+  }
+  .options label:hover { border-color: var(--primary-light); background: rgba(41,128,185,0.03); }
+  .options input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--primary-light);
+    flex-shrink: 0;
+  }
+  .options label.selected { border-color: var(--primary-light); background: rgba(41,128,185,0.06); }
+
+  /* Fill-in inputs */
+  .fill-group { margin-bottom: 12px; }
+  .fill-group label { display: block; font-size: 0.9rem; margin-bottom: 4px; font-weight: 500; }
+  .fill-input {
+    width: 100%;
+    max-width: 240px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .fill-input:focus { border-color: var(--primary-light); }
+  .fill-unit { font-size: 0.85rem; color: var(--text-light); margin-left: 6px; }
+
+  /* Sub-questions for comprehensive */
+  .sub-q { margin-bottom: 16px; padding-left: 4px; }
+  .sub-q-label { font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+
+  /* Textarea */
+  .text-answer {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.93rem;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .text-answer:focus { border-color: var(--primary-light); }
+
+  /* Results */
+  .result-banner {
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .result-banner.pass { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+  .result-banner.fail { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .result-banner h2 { font-size: 1.4rem; margin-bottom: 6px; }
+  .result-banner .score { font-size: 2.4rem; font-weight: 800; }
+  .result-banner .verdict { font-size: 1rem; margin-top: 8px; opacity: 0.95; }
+
+  .feedback-box {
+    background: #f0f4f8;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box .label-correct { color: var(--success); font-weight: 600; }
+  .feedback-box .label-wrong { color: var(--danger); font-weight: 600; }
+  .feedback-box .answer-info { margin-bottom: 6px; }
+  .feedback-box .explanation { color: var(--text); }
+
+  .summary-box {
+    background: var(--card-bg);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-all;
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--primary-light); color: var(--primary-light); }
+
+  .review-tips {
+    background: #fef9e7;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+  .review-tips h3 { color: var(--accent); margin-bottom: 8px; font-size: 1rem; }
+  .review-tips li { margin-bottom: 4px; }
+
+  /* Progress bar */
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: var(--primary-light);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .progress-text {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+
+  /* hidden */
+  .hidden { display: none !important; }
+
+  /* responsive */
+  @media (max-width: 480px) {
+    .container { padding: 12px 10px 32px; }
+    .header { padding: 24px 12px; }
+    .header h1 { font-size: 1.25rem; }
+    .question-card { padding: 18px 14px; }
+    .options label { padding: 10px 12px; font-size: 0.9rem; }
+    .btn { padding: 12px 28px; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>热力学第一定律 · 基础检测</h1>
+    <div class="subtitle">C检测 — 概念辨析 + 计算题</div>
+    <div class="school">蓝色诺瓦学院 物理学科</div>
+  </div>
+
+  <!-- Entry Screen -->
+  <div id="entry-screen" class="entry-card">
+    <p>请输入你的姓名开始检测</p>
+    <input type="text" id="student-name" placeholder="你的姓名" maxlength="20">
+    <br>
+    <ul class="info-list">
+      <li>共 <strong>7</strong> 道题，满分 7 分</li>
+      <li>合格标准：≥ 6/7（86%）</li>
+      <li>提交后统一显示结果与解析</li>
+      <li>请独立作答，不使用AI辅助</li>
+    </ul>
+    <button class="btn btn-primary" id="start-btn" onclick="startTest()">开始检测</button>
+  </div>
+
+  <!-- Test Screen -->
+  <div id="test-screen" class="hidden">
+    <div class="progress-text" id="progress-text">已答 0 / 7</div>
+    <div class="progress-bar"><div class="fill" id="progress-fill" style="width:0%"></div></div>
+
+    <!-- Q1: 概念题1 -->
+    <div class="question-card" id="qcard-1">
+      <div class="q-header">
+        <span class="q-number">1</span>
+        <span class="q-type">概念辨析</span>
+      </div>
+      <div class="q-stem">以下关于"热量"和"内能"的说法中，哪一个是<strong>正确</strong>的？</div>
+      <ul class="options">
+        <li><label onclick="selectOption(1,'A')"><input type="radio" name="q1" value="A"> A. 一杯 80°C 的水含有的热量比一杯 20°C 的水多</label></li>
+        <li><label onclick="selectOption(1,'B')"><input type="radio" name="q1" value="B"> B. 热量是一种能量传递的方式，不是系统"拥有"的量</label></li>
+        <li><label onclick="selectOption(1,'C')"><input type="radio" name="q1" value="C"> C. 内能和热量是同一个物理量的不同说法</label></li>
+        <li><label onclick="selectOption(1,'D')"><input type="radio" name="q1" value="D"> D. 系统的热量等于所有粒子动能之和</label></li>
+      </ul>
+    </div>
+
+    <!-- Q2: 概念题2 -->
+    <div class="question-card" id="qcard-2">
+      <div class="q-header">
+        <span class="q-number">2</span>
+        <span class="q-type">概念辨析</span>
+      </div>
+      <div class="q-stem">在 $\Delta U = Q - W$ 的约定中，$W$ 表示系统对外做的功。
+一个气体系统在等压过程中膨胀，同时从外界吸收了热量。
+以下哪个描述是正确的？</div>
+      <ul class="options">
+        <li><label onclick="selectOption(2,'A')"><input type="radio" name="q2" value="A"> A. $Q > 0,\ W > 0,\ \Delta U$ 一定 $> 0$</label></li>
+        <li><label onclick="selectOption(2,'B')"><input type="radio" name="q2" value="B"> B. $Q > 0,\ W > 0,\ \Delta U$ 可能 $> 0$，也可能 $< 0$，也可能 $= 0$</label></li>
+        <li><label onclick="selectOption(2,'C')"><input type="radio" name="q2" value="C"> C. $Q > 0,\ W < 0,\ \Delta U$ 一定 $> 0$</label></li>
+        <li><label onclick="selectOption(2,'D')"><input type="radio" name="q2" value="D"> D. $Q < 0,\ W > 0,\ \Delta U$ 一定 $< 0$</label></li>
+      </ul>
+    </div>
+
+    <!-- Q3: 概念题3 -->
+    <div class="question-card" id="qcard-3">
+      <div class="q-header">
+        <span class="q-number">3</span>
+        <span class="q-type">概念辨析</span>
+      </div>
+      <div class="q-stem">
+        <svg viewBox="0 0 280 200" style="max-width:280px;width:100%;height:auto;display:block;margin:0 auto 12px;">
+          <!-- 坐标轴 -->
+          <line x1="40" y1="170" x2="260" y2="170" stroke="#2c3e50" stroke-width="2"/>
+          <line x1="40" y1="170" x2="40" y2="20" stroke="#2c3e50" stroke-width="2"/>
+          <text x="150" y="195" text-anchor="middle" font-size="14" fill="#2c3e50">V</text>
+          <text x="18" y="95" text-anchor="middle" font-size="14" fill="#2c3e50">P</text>
+          <!-- 路径1：折线（先等压后等容） -->
+          <polyline points="70,50 200,50 200,140" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="none"/>
+          <text x="140" y="42" text-anchor="middle" font-size="12" fill="#e74c3c">路径 1</text>
+          <!-- 路径2：曲线 -->
+          <path d="M70,50 C100,50 160,120 200,140" fill="none" stroke="#3498db" stroke-width="2.5"/>
+          <text x="110" y="110" text-anchor="middle" font-size="12" fill="#3498db">路径 2</text>
+          <!-- 点A和点B -->
+          <circle cx="70" cy="50" r="5" fill="#2c3e50"/>
+          <text x="56" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">A</text>
+          <circle cx="200" cy="140" r="5" fill="#2c3e50"/>
+          <text x="214" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">B</text>
+        </svg>
+        在 PV 图上，两个不同的过程（路径 1 和路径 2）将气体从相同的初始状态带到相同的终态。以下说法中，哪个是正确的？
+      </div>
+      <ul class="options">
+        <li><label onclick="selectOption(3,'A')"><input type="radio" name="q3" value="A"> A. 两个过程中系统做的功相同，因为初末状态相同</label></li>
+        <li><label onclick="selectOption(3,'B')"><input type="radio" name="q3" value="B"> B. 两个过程中内能变化相同，但做的功可能不同</label></li>
+        <li><label onclick="selectOption(3,'C')"><input type="radio" name="q3" value="C"> C. 两个过程中热量 $Q$ 相同，因为初末状态相同</label></li>
+        <li><label onclick="selectOption(3,'D')"><input type="radio" name="q3" value="D"> D. 两个过程中 $\Delta U$、$Q$、$W$ 都相同</label></li>
+      </ul>
+    </div>
+
+    <!-- Q4: 计算题1 -->
+    <div class="question-card" id="qcard-4">
+      <div class="q-header">
+        <span class="q-number">4</span>
+        <span class="q-type">计算题</span>
+      </div>
+      <div class="q-stem">一个系统经历以下过程：先在等容条件下吸收 200 J 的热量，然后在等压条件下膨胀，对外做功 80 J，同时吸收 150 J 的热量。
+
+求整个过程中系统内能的总变化 $\Delta U$。</div>
+      <div class="fill-group">
+        <label>$\Delta U$ =</label>
+        <input type="text" class="fill-input" id="q4-answer" placeholder="输入数值"> <span class="fill-unit">J</span>
+      </div>
+    </div>
+
+    <!-- Q5: 计算题2 -->
+    <div class="question-card" id="qcard-5">
+      <div class="q-header">
+        <span class="q-number">5</span>
+        <span class="q-type">计算题</span>
+      </div>
+      <div class="q-stem">在 PV 图中，气体从状态 A（$P = 2 \times 10^5$ Pa，$V = 1 \times 10^{-3}$ m³）沿等压过程膨胀到状态 B（$P = 2 \times 10^5$ Pa，$V = 3 \times 10^{-3}$ m³）。
+
+(a) 求气体对外做的功 $W$。
+(b) 如果该过程中气体内能增加了 500 J，求气体吸收的热量 $Q$。</div>
+      <div class="fill-group">
+        <label>(a) $W$ =</label>
+        <input type="text" class="fill-input" id="q5a-answer" placeholder="输入数值"> <span class="fill-unit">J</span>
+      </div>
+      <div class="fill-group">
+        <label>(b) $Q$ =</label>
+        <input type="text" class="fill-input" id="q5b-answer" placeholder="输入数值"> <span class="fill-unit">J</span>
+      </div>
+    </div>
+
+    <!-- Q6: 计算题3 -->
+    <div class="question-card" id="qcard-6">
+      <div class="q-header">
+        <span class="q-number">6</span>
+        <span class="q-type">计算题</span>
+      </div>
+      <div class="q-stem">理想气体在一个绝热容器中被活塞压缩，活塞对气体做了 600 J 的功。</div>
+      <div class="sub-q">
+        <div class="sub-q-label">(a) 该过程中 $Q$ 等于多少？</div>
+        <div class="fill-group">
+          <input type="text" class="fill-input" id="q6a-answer" placeholder="输入数值"> <span class="fill-unit">J</span>
+        </div>
+      </div>
+      <div class="sub-q">
+        <div class="sub-q-label">(b) 气体的内能变化 $\Delta U$ 等于多少？</div>
+        <div class="fill-group">
+          <input type="text" class="fill-input" id="q6b-answer" placeholder="输入数值"> <span class="fill-unit">J</span>
+        </div>
+      </div>
+      <div class="sub-q">
+        <div class="sub-q-label">(c) 气体的温度升高还是降低？</div>
+        <ul class="options">
+          <li><label onclick="selectOption('6c','up')"><input type="radio" name="q6c" value="up"> 升高</label></li>
+          <li><label onclick="selectOption('6c','down')"><input type="radio" name="q6c" value="down"> 降低</label></li>
+          <li><label onclick="selectOption('6c','same')"><input type="radio" name="q6c" value="same"> 不变</label></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q7: 综合分析题 -->
+    <div class="question-card" id="qcard-7">
+      <div class="q-header">
+        <span class="q-number">7</span>
+        <span class="q-type">综合分析</span>
+      </div>
+      <div class="q-stem">
+        <svg viewBox="0 0 220 260" style="max-width:200px;width:100%;height:auto;display:block;margin:0 auto 12px;">
+          <!-- 筒身 -->
+          <rect x="60" y="70" width="100" height="150" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+          <!-- 活塞 -->
+          <rect x="65" y="60" width="90" height="15" rx="3" fill="#9ca3af" stroke="#4b5563" stroke-width="1.5"/>
+          <line x1="110" y1="60" x2="110" y2="20" stroke="#4b5563" stroke-width="3"/>
+          <rect x="100" y="12" width="20" height="12" rx="3" fill="#6b7280"/>
+          <!-- 虚线框标注系统 -->
+          <rect x="68" y="78" width="84" height="134" rx="3" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="110" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444">系统</text>
+          <text x="110" y="170" text-anchor="middle" font-size="10" fill="#ef4444">（筒内空气）</text>
+          <!-- W 箭头（活塞向下） -->
+          <line x1="35" y1="30" x2="35" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+          <polygon points="35,70 30,60 40,60" fill="#2563eb"/>
+          <text x="22" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">W</text>
+          <!-- Q 箭头（筒壁向外散热） -->
+          <line x1="160" y1="130" x2="195" y2="130" stroke="#d97706" stroke-width="2.5"/>
+          <polygon points="195,130 185,125 185,135" fill="#d97706"/>
+          <text x="200" y="126" font-size="13" font-weight="bold" fill="#d97706">Q</text>
+        </svg>
+        你用打气筒给自行车轮胎打气。打气过程中，你注意到打气筒的筒壁变热了。
+请用热力学第一定律分析以下问题：</div>
+      <div class="sub-q">
+        <div class="sub-q-label">(a) 把打气筒内的空气作为"系统"。在 $\Delta U = Q + W$（$W$ 为外界对系统做功）的约定下，$Q$ 和 $W$ 各是正还是负？</div>
+        <ul class="options">
+          <li><label onclick="selectOption('7a','A')"><input type="radio" name="q7a" value="A"> A. $Q > 0$，$W > 0$</label></li>
+          <li><label onclick="selectOption('7a','B')"><input type="radio" name="q7a" value="B"> B. $Q < 0$，$W > 0$</label></li>
+          <li><label onclick="selectOption('7a','C')"><input type="radio" name="q7a" value="C"> C. $Q > 0$，$W < 0$</label></li>
+          <li><label onclick="selectOption('7a','D')"><input type="radio" name="q7a" value="D"> D. $Q < 0$，$W < 0$</label></li>
+        </ul>
+      </div>
+      <div class="sub-q">
+        <div class="sub-q-label">(b) 请解释筒壁为什么会发热。</div>
+        <textarea class="text-answer" id="q7b-answer" placeholder="用热力学第一定律的语言分析..."></textarea>
+      </div>
+      <div class="sub-q">
+        <div class="sub-q-label">(c) 如果打气筒是完美绝热的（不散热），筒内空气的温度变化会比实际情况更大还是更小？</div>
+        <ul class="options">
+          <li><label onclick="selectOption('7c','bigger')"><input type="radio" name="q7c" value="bigger"> 更大</label></li>
+          <li><label onclick="selectOption('7c','smaller')"><input type="radio" name="q7c" value="smaller"> 更小</label></li>
+          <li><label onclick="selectOption('7c','same')"><input type="radio" name="q7c" value="same"> 一样大</label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 12px;">
+      <button class="btn btn-accent" id="submit-btn" onclick="submitTest()">提交检测</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result-screen" class="hidden">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<script>
+// ===== State =====
+let studentName = '';
+const answers = {};
+
+// ===== Data: correct answers & explanations =====
+const correctAnswers = {
+  1: { answer: 'B', type: 'choice', knowledge: 'B2' },
+  2: { answer: 'B', type: 'choice', knowledge: 'B3/B7' },
+  3: { answer: 'B', type: 'choice', knowledge: 'B6' },
+  4: { answer: 270,  type: 'fill', knowledge: 'B3/B7' },
+  5: { answerA: 400, answerB: 900, type: 'fill2', knowledge: 'B6/B3' },
+  6: { answerA: 0, answerB: 600, answerC: 'up', type: 'fill2c', knowledge: 'B3/B5/B7' },
+  7: { answer7a: 'B', answer7c: 'bigger', type: 'comprehensive', knowledge: 'B3/B5/B6/B7' }
+};
+
+const explanations = {
+  1: '热量（Q）描述的是能量传递的过程量，不是状态量。我们不能说一个系统"有多少热量"，但可以说它"有多少内能"。A 选项的正确说法应该是"内能更大"而非"热量更多"。C 和 D 混淆了热量与内能的区别。',
+  2: '吸收热量 → Q > 0；系统膨胀对外做功 → W > 0（此处约定 W = 系统对外做功）。ΔU = Q − W，其值取决于 Q 和 W 的大小关系：Q > W 则 ΔU > 0，Q < W 则 ΔU < 0，Q = W 则 ΔU = 0。因此 ΔU 的正负不确定。',
+  3: '内能是状态量，只取决于初末状态，所以两条路径的 ΔU 相同。功等于 PV 图下方的面积，路径不同则面积不同，功也不同。由 ΔU = Q − W 可知，W 不同则 Q 也不同。这道题的核心是区分状态量和过程量。',
+  4: '以下采用 ΔU = Q − W（W 为系统对外做功）约定。分两个过程：\n• 等容过程：ΔU₁ = Q₁ − W₁ = 200 − 0 = 200 J\n• 等压过程：ΔU₂ = Q₂ − W₂ = 150 − 80 = 70 J\n• 总变化：ΔU = 200 + 70 = 270 J',
+  5: '(a) 等压过程：W = PΔV = 2×10⁵ × (3−1)×10⁻³ = 2×10⁵ × 2×10⁻³ = 400 J\n(b) 由 ΔU = Q − W → 500 = Q − 400 → Q = 900 J\n气体内能增加且对外做功，因此吸收的热量必须同时"供给"这两部分。',
+  6: '(a) Q = 0 J，因为绝热容器不允许热传递。\n(b) 使用 ΔU = Q + W（W 为外界对系统做功的约定）：ΔU = 0 + 600 = 600 J。\n(c) 温度升高。内能增加意味着粒子平均动能增大，而气体温度正比于粒子平均动能，所以温度升高。',
+  7: '(a) 你压活塞对气体做功 → W > 0（外界对系统做功）。筒壁发热说明热量从气体传到筒壁 → Q < 0（系统放热）。答案为 B。\n(b) 压缩做功使气体内能增加 → 气体温度升高 → 高于筒壁温度 → 热量从气体传向筒壁 → 筒壁变热。这是"做功 → 内能增 → 温差驱动热传导"的过程。\n(c) 更大。绝热时 Q = 0，做功全部转化为内能增加，ΔU = W。而实际情况下 Q < 0（散热），ΔU = Q + W < W，内能增加更少，温度升高也更少。所以绝热时温度变化更大。'
+};
+
+const knowledgePointNames = {
+  'B1': '能量守恒与转化',
+  'B2': '内能的定义',
+  'B3': '热力学第一定律',
+  'B5': '热传导的微观机制',
+  'B6': '功的表达 W=PΔV',
+  'B7': '符号约定与综合应用'
+};
+
+// ===== Functions =====
+
+function startTest() {
+  const name = document.getElementById('student-name').value.trim();
+  if (!name) {
+    document.getElementById('student-name').style.borderColor = '#e74c3c';
+    document.getElementById('student-name').placeholder = '请输入姓名';
+    return;
+  }
+  studentName = name;
+  document.getElementById('entry-screen').classList.add('hidden');
+  document.getElementById('test-screen').classList.remove('hidden');
+  renderMath();
+}
+
+function selectOption(qId, val) {
+  answers['q' + qId] = val;
+  // highlight selected
+  const labels = document.querySelectorAll(`input[name="q${qId}"]`);
+  labels.forEach(inp => {
+    inp.closest('label').classList.toggle('selected', inp.value === val);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  let count = 0;
+  // Q1-Q3: radio
+  for (let i = 1; i <= 3; i++) {
+    if (answers['q' + i]) count++;
+  }
+  // Q4: fill
+  if (document.getElementById('q4-answer').value.trim()) count++;
+  // Q5: both fills
+  if (document.getElementById('q5a-answer').value.trim() && document.getElementById('q5b-answer').value.trim()) count++;
+  // Q6: fills + radio
+  if (document.getElementById('q6a-answer').value.trim() && document.getElementById('q6b-answer').value.trim() && answers['q6c']) count++;
+  // Q7: radio a + text b + radio c
+  if (answers['q7a'] && document.getElementById('q7b-answer').value.trim() && answers['q7c']) count++;
+
+  document.getElementById('progress-text').textContent = `已答 ${count} / 7`;
+  document.getElementById('progress-fill').style.width = (count / 7 * 100) + '%';
+}
+
+// Add input listeners for fill-in fields
+document.addEventListener('DOMContentLoaded', function() {
+  const fillInputs = document.querySelectorAll('.fill-input, .text-answer');
+  fillInputs.forEach(inp => inp.addEventListener('input', updateProgress));
+});
+
+function parseNumber(str) {
+  if (!str) return NaN;
+  str = str.trim().replace(/[Jj焦焦耳]/g, '').replace(/\s/g, '');
+  return parseFloat(str);
+}
+
+function checkFill(inputVal, correct, tolerance) {
+  const num = parseNumber(inputVal);
+  if (isNaN(num)) return false;
+  tolerance = tolerance || 0.5;
+  return Math.abs(num - correct) <= tolerance;
+}
+
+function submitTest() {
+  // Gather all answers
+  const results = [];
+  let totalScore = 0;
+  const wrongQuestions = [];
+  const wrongKnowledge = new Set();
+
+  // Q1
+  const q1Correct = answers.q1 === correctAnswers[1].answer;
+  if (q1Correct) totalScore++;
+  else { wrongQuestions.push(1); correctAnswers[1].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({ num: 1, correct: q1Correct, studentAnswer: answers.q1 || '未作答', correctAnswer: 'B', type: 'choice' });
+
+  // Q2
+  const q2Correct = answers.q2 === correctAnswers[2].answer;
+  if (q2Correct) totalScore++;
+  else { wrongQuestions.push(2); correctAnswers[2].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({ num: 2, correct: q2Correct, studentAnswer: answers.q2 || '未作答', correctAnswer: 'B', type: 'choice' });
+
+  // Q3
+  const q3Correct = answers.q3 === correctAnswers[3].answer;
+  if (q3Correct) totalScore++;
+  else { wrongQuestions.push(3); correctAnswers[3].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({ num: 3, correct: q3Correct, studentAnswer: answers.q3 || '未作答', correctAnswer: 'B', type: 'choice' });
+
+  // Q4
+  const q4Val = document.getElementById('q4-answer').value;
+  const q4Correct = checkFill(q4Val, 270);
+  if (q4Correct) totalScore++;
+  else { wrongQuestions.push(4); correctAnswers[4].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({ num: 4, correct: q4Correct, studentAnswer: q4Val || '未作答', correctAnswer: '270 J', type: 'fill' });
+
+  // Q5
+  const q5aVal = document.getElementById('q5a-answer').value;
+  const q5bVal = document.getElementById('q5b-answer').value;
+  const q5aOk = checkFill(q5aVal, 400);
+  const q5bOk = checkFill(q5bVal, 900);
+  const q5Correct = q5aOk && q5bOk;
+  if (q5Correct) totalScore++;
+  else { wrongQuestions.push(5); correctAnswers[5].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({ num: 5, correct: q5Correct, studentAnswer: `(a) ${q5aVal || '未作答'} J, (b) ${q5bVal || '未作答'} J`, correctAnswer: '(a) 400 J, (b) 900 J', type: 'fill' });
+
+  // Q6
+  const q6aVal = document.getElementById('q6a-answer').value;
+  const q6bVal = document.getElementById('q6b-answer').value;
+  const q6aOk = checkFill(q6aVal, 0);
+  const q6bOk = checkFill(q6bVal, 600);
+  const q6cOk = answers.q6c === 'up';
+  const q6Correct = q6aOk && q6bOk && q6cOk;
+  if (q6Correct) totalScore++;
+  else { wrongQuestions.push(6); correctAnswers[6].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({
+    num: 6, correct: q6Correct,
+    studentAnswer: `(a) ${q6aVal || '未作答'} J, (b) ${q6bVal || '未作答'} J, (c) ${answers.q6c === 'up' ? '升高' : answers.q6c === 'down' ? '降低' : answers.q6c === 'same' ? '不变' : '未作答'}`,
+    correctAnswer: '(a) 0 J, (b) 600 J, (c) 升高',
+    type: 'fill'
+  });
+
+  // Q7 (综合分析: a + c auto-graded, b is for reference)
+  const q7aOk = answers.q7a === 'B';
+  const q7bText = document.getElementById('q7b-answer').value.trim();
+  const q7cOk = answers.q7c === 'bigger';
+  // b is subjective: require ≥10 chars AND at least 2 physics keywords
+  const q7bKeywords = ['做功', '压缩', '内能', '温度', '热传导', '热量', '动能'];
+  const q7bKeywordCount = q7bKeywords.filter(kw => q7bText.includes(kw)).length;
+  const q7bOk = q7bText.length >= 10 && q7bKeywordCount >= 2;
+  const q7Correct = q7aOk && q7cOk && q7bOk;
+  if (q7Correct) totalScore++;
+  else { wrongQuestions.push(7); correctAnswers[7].knowledge.split('/').forEach(k => wrongKnowledge.add(k)); }
+  results.push({
+    num: 7, correct: q7Correct,
+    studentAnswer: `(a) ${answers.q7a || '未作答'}, (b) ${q7bText || '未作答'}, (c) ${answers.q7c === 'bigger' ? '更大' : answers.q7c === 'smaller' ? '更小' : answers.q7c === 'same' ? '一样大' : '未作答'}`,
+    correctAnswer: '(a) B: Q < 0, W > 0, (b) 见解析, (c) 更大',
+    type: 'comprehensive',
+    subResults: { a: q7aOk, b: q7bOk, c: q7cOk }
+  });
+
+  const passed = totalScore >= 6;
+  const percent = Math.round(totalScore / 7 * 100);
+  const dateStr = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+  // Build result screen
+  let html = '';
+
+  // Banner
+  html += `<div class="result-banner ${passed ? 'pass' : 'fail'}">
+    <h2>${studentName}，检测完成！</h2>
+    <div class="score">${totalScore} / 7</div>
+    <div class="verdict">${passed ? '合格 — 可开启进阶模块' : '建议回顾相关知识点后重新检测'}</div>
+  </div>`;
+
+  // Summary box
+  const wrongStr = wrongQuestions.length > 0 ? wrongQuestions.map(n => '#' + n).join(', ') : '无';
+  const summaryText = `${studentName} | 得分: ${totalScore}/7 (${percent}%) | ${passed ? '合格' : '未达标'} | 错题: ${wrongStr} | 日期: ${dateStr}`;
+  html += `<div class="summary-box" id="summary-box">
+    <button class="copy-btn" onclick="copySummary()">复制</button>
+${summaryText}
+  </div>`;
+
+  // Per-question feedback
+  results.forEach(r => {
+    const icon = r.correct ? '✅' : '❌';
+    const cls = r.correct ? 'correct' : 'wrong';
+    html += `<div class="question-card ${cls}">
+      <div class="q-header">
+        <span class="q-number">${r.num}</span>
+        <span style="font-size:1.1rem;">${icon}</span>
+      </div>
+      <div class="feedback-box show">
+        <div class="answer-info">你的答案：<strong>${escHtml(r.studentAnswer)}</strong></div>
+        <div class="answer-info">正确答案：<span class="label-correct">${escHtml(r.correctAnswer)}</span></div>
+        <div class="explanation" style="margin-top:8px;">${explanations[r.num].replace(/\n/g, '<br>')}</div>
+      </div>
+    </div>`;
+  });
+
+  // Review tips (if failed)
+  if (!passed) {
+    const knowledgeList = Array.from(wrongKnowledge).map(k => `<li><strong>${k}</strong>：${knowledgePointNames[k] || k}</li>`).join('');
+    html += `<div class="review-tips">
+      <h3>建议回顾以下知识点</h3>
+      <ul>${knowledgeList}</ul>
+      <p style="margin-top:10px;">请回到学习任务卡中对应的部分，与 AI 重新对话理解这些概念后，再次尝试检测。</p>
+    </div>`;
+  } else {
+    html += `<div class="review-tips" style="border-left-color: #27ae60; background: #eafaf1;">
+      <h3 style="color: #27ae60;">恭喜通过基础检测！</h3>
+      <p>你已经掌握了热力学第一定律的核心概念。接下来请提交学习产出物（AI对话记录、概念图、学习反思），经教师评价合格后即可开启进阶模块。</p>
+      <p style="margin-top:8px;">进阶模块将带你从微观粒子的碰撞出发，亲手推导出 $U = \\frac{3}{2}nRT$ 这个优美的公式。</p>
+    </div>`;
+  }
+
+  document.getElementById('test-screen').classList.add('hidden');
+  document.getElementById('result-screen').innerHTML = html;
+  document.getElementById('result-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderMath();
+}
+
+function copySummary() {
+  const box = document.getElementById('summary-box');
+  const text = box.textContent.replace('复制', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = box.querySelector('.copy-btn');
+    btn.textContent = '已复制';
+    setTimeout(() => btn.textContent = '复制', 2000);
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = box.querySelector('.copy-btn');
+    btn.textContent = '已复制';
+    setTimeout(() => btn.textContent = '复制', 2000);
+  });
+}
+
+function escHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+function renderMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '\\[', right: '\\]', display: true }
+      ],
+      throwOnError: false
+    });
+  } else {
+    // KaTeX not loaded yet, retry
+    setTimeout(renderMath, 200);
+  }
+}
+</script>
+</body>
+</html>

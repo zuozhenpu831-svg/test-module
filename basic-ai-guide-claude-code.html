@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 交互指南 · Claude Code 补充</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <style>
+  :root {
+    --primary-blue: #00409A;
+    --secondary-blue: #0055B8;
+    --bright-blue: #006AD6;
+    --light-blue: #E6EEFF;
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-light: #86868b;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7fa;
+    --bg-light: #fafbfc;
+    --border-color: #e5e5e7;
+    --shadow-sm: 0 2px 8px rgba(0, 64, 154, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 64, 154, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 64, 154, 0.16);
+    --shadow-glow: 0 0 20px rgba(0, 64, 154, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --success: #27ae60;
+    --danger: #c0392b;
+  }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        /* ── Breadcrumb ── */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .sep {
+            margin: 0 6px;
+            color: var(--border-color);
+        }
+
+        .breadcrumb .current {
+            color: var(--text-secondary);
+        }
+
+        /* ── Header ── */
+        .hero {
+            background: linear-gradient(135deg, #00409A 0%, #0055B8 50%, #006AD6 100%);
+            color: #fff;
+            padding: 36px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 20px rgba(0, 64, 154, 0.25);
+        
+    position: relative;
+    overflow: hidden;
+  }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+        .hero .subtitle {
+            font-size: 15px;
+            opacity: 0.88;
+            font-weight: 400;
+        
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+        /* ── Section headings ── */
+        .section-heading {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading .icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        /* ── Content cards ── */
+        .content-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 64, 154, 0.08);
+            transition: box-shadow 0.2s;
+        }
+
+        .content-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 64, 154, 0.12);
+        }
+
+        .content-card p {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-card ul, .content-card ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+        }
+
+        .content-card ul:last-child, .content-card ol:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-card li {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 6px;
+            line-height: 1.7;
+        }
+
+        .content-card strong {
+            color: var(--primary-blue);
+        }
+
+        /* ── Install section ── */
+        .install-prereq {
+            background: #eaf2f8;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+
+        .install-prereq .prereq-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .install-prereq ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .install-prereq li {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        /* ── Code blocks ── */
+        .code-block {
+            background: #1e2732;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 12px 0 16px;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block code {
+            font-family: "SF Mono", "Fira Code", "Consolas", "Monaco", monospace;
+            font-size: 14px;
+            color: #e8ecf1;
+            line-height: 1.6;
+            white-space: pre;
+            display: block;
+        }
+
+        .code-block .lang-label {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 11px;
+            color: #7f8c9a;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Syntax highlighting (basic) */
+        .code-block .kw { color: #c792ea; }       /* keywords */
+        .code-block .fn { color: #82aaff; }       /* functions */
+        .code-block .str { color: #c3e88d; }      /* strings */
+        .code-block .num { color: #f78c6c; }      /* numbers */
+        .code-block .cmt { color: #546e7a; }      /* comments */
+        .code-block .op { color: #89ddff; }        /* operators */
+        .code-block .var { color: #e8ecf1; }       /* variables */
+
+        /* ── Dialog / quote blocks ── */
+        .dialog-block {
+            background: #f0f7fb;
+            border-left: 4px solid var(--secondary-blue);
+            border-radius: 0 8px 8px 0;
+            padding: 18px 22px;
+            margin: 16px 0;
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.75;
+        }
+
+        .dialog-block .dialog-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dialog-block ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .dialog-block li {
+            margin-bottom: 4px;
+        }
+
+        /* ── Follow-up prompt style ── */
+        .followup-block {
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 22px;
+            margin: 16px 0;
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.75;
+        }
+
+        .followup-block .followup-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
+
+        /* ── Details / collapsible ── */
+        details {
+            background: #fff;
+            border: 1px solid #d5e8f0;
+            border-radius: 8px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        details summary {
+            background: #eaf2f8;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary::before {
+            content: '\25B6';
+            font-size: 12px;
+            color: var(--secondary-blue);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        details summary:hover {
+            background: #d4e6f1;
+        }
+
+        details .details-content {
+            padding: 4px 0 0;
+        }
+
+        /* ── Result description ── */
+        .result-block {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border: 1px solid #e8ecf0;
+        }
+
+        .result-block p {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .result-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── Learning points ── */
+        .learning-points {
+            background: linear-gradient(135deg, #eaf2f8 0%, #d4e6f1 100%);
+            border: 2px solid var(--secondary-blue);
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin: 20px 0;
+        }
+
+        .learning-points .lp-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .learning-points ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .learning-points li {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            line-height: 1.7;
+        }
+
+        /* ── Comparison table ── */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 64, 154, 0.08);
+        }
+
+        .compare-table thead {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        .compare-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .compare-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .compare-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table tbody tr:hover {
+            background: #f8fafb;
+        }
+
+        .compare-table .check {
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .compare-table .cross {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .compare-table .partial {
+            color: #e67e22;
+        }
+
+        /* ── Workflow steps ── */
+        .workflow-steps {
+            counter-reset: step-counter;
+        }
+
+        .workflow-step {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 64, 154, 0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .workflow-step .step-num {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .workflow-step .step-content {
+            flex: 1;
+        }
+
+        .workflow-step .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .workflow-step .step-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* ── Caution / notice ── */
+        .notice-card {
+            background: #fef9e7;
+            border: 1px solid #f9e79f;
+            border-left: 5px solid #f39c12;
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin: 20px 0;
+        }
+
+        .notice-card .notice-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #d68910;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notice-card ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .notice-card li {
+            font-size: 15px;
+            color: #7d6608;
+            margin-bottom: 6px;
+            line-height: 1.7;
+        }
+
+        .notice-card li strong {
+            color: #b7950b;
+        }
+
+        /* ── Inline code ── */
+        code.inline {
+            background: #eaf2f8;
+            color: var(--primary-blue);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: "SF Mono", "Fira Code", "Consolas", "Monaco", monospace;
+            font-size: 0.9em;
+        }
+
+        /* ── Bottom nav ── */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 2px solid #d5e8f0;
+        }
+
+        .bottom-nav a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .bottom-nav a:hover {
+            background: #eaf2f8;
+            color: var(--primary-blue);
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 32px 0 24px;
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        /* ── KaTeX overrides ── */
+        .katex {
+            font-size: 1em !important;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            body {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 12px 12px 40px;
+            }
+
+            .hero {
+                padding: 28px 16px;
+                border-radius: var(--radius-sm);
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .hero .subtitle {
+                font-size: 13px;
+            }
+
+            .section-heading {
+                font-size: 19px;
+            }
+
+            .content-card {
+                padding: 18px 16px;
+            }
+
+            .dialog-block, .followup-block {
+                padding: 14px 16px;
+            }
+
+            .code-block {
+                padding: 14px 16px;
+                border-radius: 6px;
+            }
+
+            .code-block code {
+                font-size: 12.5px;
+            }
+
+            .compare-table th, .compare-table td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .workflow-step {
+                padding: 16px 16px;
+                gap: 12px;
+            }
+
+            .workflow-step .step-num {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+
+            .bottom-nav {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            details summary {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+    
+  /* ── Hero Animations ── */
+  .hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-decoration:nth-child(1) { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+  .hero-decoration:nth-child(2) { width: 40px; height: 40px; top: 60%; right: 15%; animation-delay: 2s; }
+  .hero-decoration:nth-child(3) { width: 80px; height: 80px; bottom: 10%; left: 60%; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="index.html">主页</a>
+            <span class="sep">&gt;</span>
+            <a href="index.html">基础模块</a>
+            <span class="sep">&gt;</span>
+            <span class="current">Claude Code 补充</span>
+        </nav>
+
+        <!-- Hero Header -->
+        <header class="hero">
+            <h1>AI 交互指南 &middot; Claude Code 补充</h1>
+                    </header>
+
+        <!-- Section 1: 什么是 Claude Code？ -->
+        <h2 class="section-heading">
+            <span class="icon">&#9001;</span>
+            什么是 Claude Code？
+        </h2>
+
+        <div class="content-card">
+            <p>Claude Code 是 Anthropic 公司推出的命令行 AI 工具。和网页版 AI 聊天不同，Claude Code 运行在你的电脑终端中，除了对话之外，它还能<strong>直接在你的电脑上运行代码、生成文件、画图</strong>。</p>
+            <p>对物理学习来说，这意味着你可以让它：</p>
+            <ul>
+                <li>写 Python 程序做数值计算和验证</li>
+                <li>画 PV 图、粒子运动模拟等可视化图表</li>
+                <li>生成交互式 HTML 页面帮助你理解概念</li>
+            </ul>
+        </div>
+
+        <!-- Section 2: 安装步骤 -->
+        <h2 class="section-heading">
+            <span class="icon">&#128295;</span>
+            安装步骤
+        </h2>
+
+        <div class="content-card">
+            <div class="install-prereq">
+                <div class="prereq-title">前提条件</div>
+                <ul>
+                    <li>macOS / Linux / Windows（需 WSL）</li>
+                    <li>已安装 Node.js（版本 18 或以上）</li>
+                </ul>
+            </div>
+
+            <p><strong>安装命令：</strong></p>
+            <div class="code-block">
+                <span class="lang-label">bash</span>
+                <code>npm install -g @anthropic-ai/claude-code</code>
+            </div>
+
+            <p><strong>启动：</strong></p>
+            <div class="code-block">
+                <span class="lang-label">bash</span>
+                <code>claude</code>
+            </div>
+
+            <p>即可进入 Claude Code 的交互界面。第一次使用需要登录 Anthropic 账号。</p>
+
+            <p><strong>常用操作：</strong></p>
+            <ul>
+                <li>直接输入问题或指令即可对话</li>
+                <li>Claude Code 会自动在你的电脑上创建和运行文件</li>
+                <li>输入 <code class="inline">/help</code> 查看更多命令</li>
+            </ul>
+        </div>
+
+        <!-- Section 3: 用例 1 -->
+        <h2 class="section-heading">
+            <span class="icon">&#128200;</span>
+            用例 1：画 PV 图——理解功的几何意义
+        </h2>
+
+        <div class="content-card">
+            <div class="dialog-block">
+                <div class="dialog-label">对话示例</div>
+                <p>"请用 Python 画一个 PV 图，包含以下三个过程：</p>
+                <ol>
+                    <li>等压膨胀：\(P = 2 \times 10^5\) Pa，\(V\) 从 \(1 \times 10^{-3}\) 到 \(3 \times 10^{-3}\) m&sup3;</li>
+                    <li>等容降压：\(V = 3 \times 10^{-3}\) m&sup3;，\(P\) 从 \(2 \times 10^5\) 降到 \(1 \times 10^5\) Pa</li>
+                    <li>等压压缩：\(P = 1 \times 10^5\) Pa，\(V\) 从 \(3 \times 10^{-3}\) 回到 \(1 \times 10^{-3}\) m&sup3;</li>
+                </ol>
+                <p>在图上用阴影标注每个过程中气体对外做的功。用中文标注。"</p>
+            </div>
+
+            <p>Claude Code 会自动：</p>
+            <ol>
+                <li>生成一个 Python 脚本（使用 matplotlib）</li>
+                <li>运行脚本，生成 PV 图图片</li>
+                <li>图中会用不同颜色的阴影区域展示功的大小</li>
+            </ol>
+
+            <div class="followup-block">
+                <div class="followup-label">你可以进一步追问</div>
+                <p>"这三个过程组成一个循环，气体在整个循环中净做的功是多少？在图上怎么看？"</p>
+                <p>Claude Code 会帮你计算并在图上标注循环围成的面积 = 净功。</p>
+            </div>
+
+            <details>
+                <summary>参考代码（点击展开）</summary>
+                <div class="details-content">
+                    <div class="code-block">
+                        <span class="lang-label">python</span>
+                        <code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> matplotlib.patches <span class="kw">as</span> patches
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cmt"># 设置中文字体（如果中文显示为方框，让 Claude Code 帮你调整字体设置）</span>
+plt.rcParams[<span class="str">'font.sans-serif'</span>] = [<span class="str">'PingFang SC'</span>, <span class="str">'Heiti TC'</span>, <span class="str">'Microsoft YaHei'</span>, <span class="str">'SimHei'</span>, <span class="str">'sans-serif'</span>]
+plt.rcParams[<span class="str">'axes.unicode_minus'</span>] = <span class="kw">False</span>
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">8</span>, <span class="num">6</span>))
+
+<span class="cmt"># 三个过程的数据</span>
+V1, V2 = <span class="num">1e-3</span>, <span class="num">3e-3</span>
+P1, P2 = <span class="num">2e5</span>, <span class="num">1e5</span>
+
+<span class="cmt"># 过程 1：等压膨胀 (P=2e5, V: 1e-3 → 3e-3)</span>
+ax.<span class="fn">plot</span>([V1, V2], [P1, P1], <span class="str">'b-o'</span>, lw=<span class="num">2</span>, label=<span class="str">'① 等压膨胀'</span>)
+ax.<span class="fn">fill_between</span>([V1, V2], <span class="num">0</span>, P1, alpha=<span class="num">0.15</span>, color=<span class="str">'blue'</span>)
+ax.<span class="fn">text</span>((V1+V2)/<span class="num">2</span>, P1/<span class="num">2</span>, <span class="str">f'W₁ = {P1*(V2-V1):.0f} J'</span>, ha=<span class="str">'center'</span>, fontsize=<span class="num">11</span>, color=<span class="str">'blue'</span>)
+
+<span class="cmt"># 过程 2：等容降压 (V=3e-3, P: 2e5 → 1e5)</span>
+ax.<span class="fn">plot</span>([V2, V2], [P1, P2], <span class="str">'r-o'</span>, lw=<span class="num">2</span>, label=<span class="str">'② 等容降压'</span>)
+ax.<span class="fn">text</span>(V2+<span class="num">0.1e-3</span>, (P1+P2)/<span class="num">2</span>, <span class="str">'W₂ = 0 J'</span>, fontsize=<span class="num">11</span>, color=<span class="str">'red'</span>)
+
+<span class="cmt"># 过程 3：等压压缩 (P=1e5, V: 3e-3 → 1e-3)</span>
+ax.<span class="fn">plot</span>([V2, V1], [P2, P2], <span class="str">'g-o'</span>, lw=<span class="num">2</span>, label=<span class="str">'③ 等压压缩'</span>)
+ax.<span class="fn">fill_between</span>([V1, V2], <span class="num">0</span>, P2, alpha=<span class="num">0.15</span>, color=<span class="str">'green'</span>)
+ax.<span class="fn">text</span>((V1+V2)/<span class="num">2</span>, P2/<span class="num">2</span>, <span class="str">f'W₃ = {P2*(V1-V2):.0f} J'</span>, ha=<span class="str">'center'</span>, fontsize=<span class="num">11</span>, color=<span class="str">'green'</span>)
+
+<span class="cmt"># 循环净功 = 围成面积</span>
+net_work = (P1 - P2) * (V2 - V1)
+ax.<span class="fn">fill_between</span>([V1, V2], P2, P1, alpha=<span class="num">0.25</span>, color=<span class="str">'orange'</span>, label=<span class="str">f'净功 = {net_work:.0f} J'</span>)
+
+ax.<span class="fn">set_xlabel</span>(<span class="str">'体积 V (m³)'</span>, fontsize=<span class="num">12</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="str">'压强 P (Pa)'</span>, fontsize=<span class="num">12</span>)
+ax.<span class="fn">set_title</span>(<span class="str">'PV 图：三个过程组成的循环'</span>, fontsize=<span class="num">14</span>)
+ax.<span class="fn">legend</span>(fontsize=<span class="num">10</span>)
+ax.<span class="fn">set_xlim</span>(<span class="num">0</span>, <span class="num">4e-3</span>)
+ax.<span class="fn">set_ylim</span>(<span class="num">0</span>, <span class="num">2.5e5</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="str">'pv_diagram.png'</span>, dpi=<span class="num">150</span>)
+plt.<span class="fn">show</span>()</code>
+                    </div>
+                </div>
+            </details>
+
+            <div class="result-block">
+                <p>运行后你会看到一张标注了每个过程功的大小和循环净功的 PV 图。</p>
+            </div>
+
+            <div class="learning-points">
+                <div class="lp-title">学习要点</div>
+                <p>通过这个用例，你可以直观看到：</p>
+                <ul>
+                    <li>PV 图下方面积 = 功</li>
+                    <li>不同过程的功大小不同</li>
+                    <li>循环过程的净功 = 循环围成的面积</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4: 用例 2 -->
+        <h2 class="section-heading">
+            <span class="icon">&#9883;</span>
+            用例 2：模拟粒子碰壁——直观理解压强的微观起源
+        </h2>
+
+        <div class="content-card">
+            <div class="dialog-block">
+                <div class="dialog-label">对话示例</div>
+                <p>"请用 Python 写一个简单的 2D 粒子碰壁模拟：</p>
+                <ul>
+                    <li>一个正方形容器里有 50 个粒子</li>
+                    <li>粒子做随机运动，碰到壁会弹性反弹</li>
+                    <li>用动画展示粒子运动</li>
+                    <li>统计粒子碰壁的频率，估算平均压强</li>
+                    <li>用中文标注"</li>
+                </ul>
+            </div>
+
+            <p>Claude Code 会生成一个动画（GIF 或交互式窗口），让你看到：</p>
+            <ul>
+                <li>粒子在容器内随机运动</li>
+                <li>碰壁时速度反向</li>
+                <li>碰壁越频繁、速度越大 &rarr; 压强越大</li>
+            </ul>
+
+            <details>
+                <summary>参考代码（点击展开）</summary>
+                <div class="details-content">
+                    <div class="code-block">
+                        <span class="lang-label">python</span>
+                        <code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">from</span> matplotlib.animation <span class="kw">import</span> FuncAnimation
+
+plt.rcParams[<span class="str">'font.sans-serif'</span>] = [<span class="str">'PingFang SC'</span>, <span class="str">'Heiti TC'</span>, <span class="str">'Microsoft YaHei'</span>, <span class="str">'SimHei'</span>, <span class="str">'sans-serif'</span>]
+plt.rcParams[<span class="str">'axes.unicode_minus'</span>] = <span class="kw">False</span>
+
+<span class="cmt"># 参数设置</span>
+N = <span class="num">50</span>           <span class="cmt"># 粒子数</span>
+L = <span class="num">1.0</span>          <span class="cmt"># 容器边长 (m)</span>
+dt = <span class="num">0.002</span>       <span class="cmt"># 时间步长 (s)</span>
+m = <span class="num">1.0</span>          <span class="cmt"># 粒子质量 (kg, 简化)</span>
+frames = <span class="num">300</span>     <span class="cmt"># 动画帧数</span>
+
+<span class="cmt"># 初始化：随机位置和速度</span>
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+pos = np.random.<span class="fn">rand</span>(N, <span class="num">2</span>) * L
+vel = (np.random.<span class="fn">rand</span>(N, <span class="num">2</span>) - <span class="num">0.5</span>) * <span class="num">2</span>  <span class="cmt"># 速度范围 [-1, 1]</span>
+
+wall_hits = <span class="num">0</span>  <span class="cmt"># 碰壁计数</span>
+
+<span class="kw">def</span> <span class="fn">update</span>(frame):
+    <span class="kw">global</span> pos, vel, wall_hits
+    pos += vel * dt
+    <span class="cmt"># 碰壁检测：弹性反弹</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(N):
+        <span class="kw">for</span> d <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>):  <span class="cmt"># x, y 两个方向</span>
+            <span class="kw">if</span> pos[i, d] <span class="op">&lt;=</span> <span class="num">0</span>:
+                pos[i, d] = -pos[i, d]
+                vel[i, d] = -vel[i, d]
+                wall_hits += <span class="num">1</span>
+            <span class="kw">elif</span> pos[i, d] <span class="op">&gt;=</span> L:
+                pos[i, d] = <span class="num">2</span> * L - pos[i, d]
+                vel[i, d] = -vel[i, d]
+                wall_hits += <span class="num">1</span>
+    scatter.<span class="fn">set_offsets</span>(pos)
+    time = (frame + <span class="num">1</span>) * dt
+    avg_v2 = np.<span class="fn">mean</span>(np.<span class="fn">sum</span>(vel**<span class="num">2</span>, axis=<span class="num">1</span>))
+    <span class="cmt"># 估算压强: P = N*m*&lt;v²&gt; / (3*V), 2D 简化为 P = N*m*&lt;v²&gt; / (2*A)</span>
+    P_est = N * m * avg_v2 / (<span class="num">2</span> * L**<span class="num">2</span>)
+    title.<span class="fn">set_text</span>(<span class="str">f'时间: {time:.2f}s | 碰壁: {wall_hits} 次 | 估算压强: {P_est:.1f} Pa'</span>)
+    <span class="kw">return</span> scatter, title
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">6</span>, <span class="num">6</span>))
+ax.<span class="fn">set_xlim</span>(<span class="num">0</span>, L)
+ax.<span class="fn">set_ylim</span>(<span class="num">0</span>, L)
+ax.<span class="fn">set_aspect</span>(<span class="str">'equal'</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="str">'x (m)'</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="str">'y (m)'</span>)
+title = ax.<span class="fn">set_title</span>(<span class="str">'粒子碰壁模拟'</span>)
+<span class="cmt"># 画容器边界</span>
+ax.<span class="fn">plot</span>([<span class="num">0</span>, L, L, <span class="num">0</span>, <span class="num">0</span>], [<span class="num">0</span>, <span class="num">0</span>, L, L, <span class="num">0</span>], <span class="str">'k-'</span>, lw=<span class="num">2</span>)
+scatter = ax.<span class="fn">scatter</span>(pos[:, <span class="num">0</span>], pos[:, <span class="num">1</span>], s=<span class="num">15</span>, c=<span class="str">'steelblue'</span>)
+
+ani = <span class="fn">FuncAnimation</span>(fig, update, frames=frames, interval=<span class="num">30</span>, blit=<span class="kw">False</span>)
+ani.<span class="fn">save</span>(<span class="str">'particle_simulation.gif'</span>, writer=<span class="str">'pillow'</span>, fps=<span class="num">30</span>)
+plt.<span class="fn">show</span>()</code>
+                    </div>
+                </div>
+            </details>
+
+            <div class="result-block">
+                <p>运行后会弹出一个动画窗口，并保存为 GIF。你可以看到粒子在容器中随机运动并弹性碰壁。</p>
+            </div>
+
+            <div class="followup-block">
+                <div class="followup-label">进一步探索</div>
+                <p>"如果我把容器的边长缩小一半（体积变为 1/4），但粒子数和速度不变，压强会怎么变？请模拟并比较。"</p>
+                <p>这让你直观看到 \(PV = NkT\) 的含义：体积减小 &rarr; 碰壁更频繁 &rarr; 压强增大。</p>
+            </div>
+        </div>
+
+        <!-- Section 5: 对比表格 -->
+        <h2 class="section-heading">
+            <span class="icon">&#128203;</span>
+            对比：Claude Code vs 网页版 AI
+        </h2>
+
+        <div class="table-wrapper">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>网页版 AI（ChatGPT/Gemini/Claude）</th>
+                        <th>Claude Code</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>文字对话</td>
+                        <td><span class="check">&#10003;</span></td>
+                        <td><span class="check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>生成代码</td>
+                        <td><span class="check">&#10003;</span>（但不能运行）</td>
+                        <td><span class="check">&#10003;</span> 生成并直接运行</td>
+                    </tr>
+                    <tr>
+                        <td>画图 / 可视化</td>
+                        <td><span class="partial">部分支持</span>（如 ChatGPT 的代码解释器）</td>
+                        <td><span class="check">&#10003;</span> 生成 matplotlib / HTML 图表</td>
+                    </tr>
+                    <tr>
+                        <td>数值计算验证</td>
+                        <td>需手动复制代码运行</td>
+                        <td><span class="check">&#10003;</span> 自动运行并返回结果</td>
+                    </tr>
+                    <tr>
+                        <td>创建文件</td>
+                        <td><span class="cross">&#10007;</span></td>
+                        <td><span class="check">&#10003;</span> 直接在你的电脑上创建</td>
+                    </tr>
+                    <tr>
+                        <td>适合场景</td>
+                        <td>概念学习、对话式理解</td>
+                        <td>计算验证、可视化、数值模拟</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 6: 建议的组合使用方式 -->
+        <h2 class="section-heading">
+            <span class="icon">&#128161;</span>
+            建议的组合使用方式
+        </h2>
+
+        <div class="workflow-steps">
+            <div class="workflow-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-title">概念学习阶段</div>
+                    <div class="step-desc">使用网页版 AI（更方便的对话体验）</div>
+                </div>
+            </div>
+            <div class="workflow-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-title">推导验证阶段</div>
+                    <div class="step-desc">使用 Claude Code（让它用数值计算验证你的推导结果）</div>
+                </div>
+            </div>
+            <div class="workflow-step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-title">可视化阶段</div>
+                    <div class="step-desc">使用 Claude Code（画 PV 图、做粒子模拟）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: 注意事项 -->
+        <h2 class="section-heading">
+            <span class="icon">&#9888;</span>
+            注意事项
+        </h2>
+
+        <div class="notice-card">
+            <div class="notice-title">&#9888;&#65039; 使用 Claude Code 时请注意</div>
+            <ul>
+                <li>Claude Code 运行的代码会在你的电脑上执行，注意不要让它修改重要文件</li>
+                <li>所有核心原则（先想再问、质疑 AI 等）同样适用于 Claude Code</li>
+                <li>Claude Code 更适合辅助验证和可视化，<strong>推导本身仍然需要你在纸上完成</strong></li>
+            </ul>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="basic-ai-guide.html">&larr; AI 交互指南</a>
+            <a href="index.html">&larr; 返回主页</a>
+        </nav>
+
+        <!-- Footer -->
+        <footer class="footer">
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof renderMathInElement !== 'undefined') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true },
+                        { left: "$$", right: "$$", display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+        });
+    </script>
+</body>
+</html>

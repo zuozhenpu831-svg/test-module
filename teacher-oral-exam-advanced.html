@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>进阶推导展示方案 · 热力学第一定律</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+<style>
+  :root {
+    --primary-blue: #00409A;
+    --secondary-blue: #0055B8;
+    --bright-blue: #006AD6;
+    --light-blue: #E6EEFF;
+    --module-teacher: #00B894;
+    --module-teacher-light: rgba(0, 184, 148, 0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-light: #86868b;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7fa;
+    --bg-light: #fafbfc;
+    --border-color: #e5e5e7;
+    --shadow-sm: 0 2px 8px rgba(0, 64, 154, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 64, 154, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 64, 154, 0.16);
+    --shadow-glow: 0 0 20px rgba(0, 64, 154, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --grade-a: #27ae60;
+    --grade-b: var(--secondary-blue);
+    --grade-c: #c0392b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  .breadcrumb a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .breadcrumb .sep {
+    margin: 0 6px;
+    color: var(--border-color);
+  }
+  .breadcrumb .current {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 36px 20px 32px;
+    background: linear-gradient(135deg, #00409A 0%, #0055B8 50%, #006AD6 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+  
+    position: relative;
+    overflow: hidden;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  
+    animation: fadeInUp 0.8s ease-out;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .header .subtitle {
+    font-size: 0.92rem;
+    opacity: 0.85;
+  
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  /* Section cards */
+  .section-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0, 64, 154, 0.08);
+  }
+  .section-card h2 {
+    font-size: 1.15rem;
+    color: var(--primary-blue);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--module-teacher);
+  }
+  .section-card h3 {
+    font-size: 0.98rem;
+    color: var(--primary-blue);
+    margin: 16px 0 8px;
+    font-weight: 600;
+  }
+
+  /* Implementation details */
+  .impl-item {
+    margin-bottom: 14px;
+  }
+  .impl-item .label {
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-right: 4px;
+  }
+  .impl-item ul {
+    margin: 6px 0 0 20px;
+    font-size: 0.9rem;
+  }
+  .impl-item li {
+    margin-bottom: 4px;
+  }
+  .not-allowed {
+    color: var(--grade-c);
+    font-weight: 500;
+  }
+
+  /* Evaluation focus points */
+  .focus-list {
+    list-style: none;
+    margin: 12px 0 0 0;
+    padding: 0;
+  }
+  .focus-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: var(--green-lighter);
+    border-radius: 8px;
+    border-left: 3px solid var(--module-teacher);
+  }
+  .focus-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    background: var(--module-teacher);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .focus-text {
+    flex: 1;
+    font-size: 0.92rem;
+  }
+  .focus-text strong {
+    color: var(--primary-blue);
+  }
+  .focus-text .dash {
+    color: var(--text-secondary);
+  }
+
+  /* Scoring rubric table */
+  .rubric-table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 0;
+  }
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 560px;
+  }
+  .rubric-table th,
+  .rubric-table td {
+    padding: 10px 10px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+  .rubric-table thead th {
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .rubric-table tbody td:first-child {
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--green-lighter);
+  }
+  .rubric-table tbody td:nth-child(2) {
+    text-align: center;
+    font-weight: 600;
+    color: var(--secondary-blue);
+    white-space: nowrap;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .grade-a { background: var(--grade-a); }
+  .grade-b { background: var(--grade-b); }
+  .grade-c { background: var(--grade-c); }
+
+  /* Question items */
+  .question-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    counter-reset: q-counter;
+  }
+  .question-list li {
+    counter-increment: q-counter;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--green-lighter);
+    border-radius: 8px;
+    border: 1px solid rgba(22,160,133,0.12);
+  }
+  .question-list li::before {
+    content: counter(q-counter);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--module-teacher);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .question-list .q-text {
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+  }
+  .question-list .q-purpose {
+    display: block;
+    margin-top: 4px;
+    margin-left: 30px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  /* Record template section */
+  .record-template {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0, 64, 154, 0.08);
+    border: 2px dashed var(--module-teacher);
+    position: relative;
+  }
+  .record-template h2 {
+    font-size: 1.15rem;
+    color: var(--primary-blue);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--module-teacher);
+  }
+  .print-label {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 0.7rem;
+    color: var(--secondary-blue);
+    background: var(--module-teacher);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .record-template h3 {
+    font-size: 0.95rem;
+    color: var(--primary-blue);
+    margin: 20px 0 10px;
+    font-weight: 600;
+  }
+
+  /* Info table */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+  }
+  .info-table th,
+  .info-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+  }
+  .info-table th {
+    background: var(--green-lighter);
+    font-weight: 600;
+    white-space: nowrap;
+    width: 140px;
+  }
+  .info-table td {
+    min-width: 160px;
+  }
+
+  /* Record tables */
+  .record-table-wrap {
+    overflow-x: auto;
+    margin: 8px 0 0;
+  }
+  .record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .record-table th,
+  .record-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    vertical-align: top;
+  }
+  .record-table thead th {
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+  .record-table tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    background: var(--green-lighter);
+  }
+  .record-table .blank-cell {
+    min-width: 80px;
+    height: 32px;
+  }
+  .record-table .wide-cell {
+    min-width: 140px;
+    height: 32px;
+  }
+
+  /* Scoring record table */
+  .scoring-record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .scoring-record-table th,
+  .scoring-record-table td {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+  }
+  .scoring-record-table thead th {
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+  }
+  .scoring-record-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    background: var(--green-lighter);
+  }
+  .scoring-record-table .grade-cell {
+    min-width: 70px;
+    height: 36px;
+  }
+  .scoring-record-table .note-cell {
+    min-width: 140px;
+    height: 36px;
+  }
+
+  /* Comprehensive judgment */
+  .judgment-section {
+    margin: 20px 0 16px;
+  }
+  .judgment-section h3 {
+    margin-bottom: 12px;
+  }
+  .checkbox-list {
+    list-style: none;
+    padding: 0;
+  }
+  .checkbox-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .checkbox-box {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--primary-blue);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .signature-line {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .signature-line span {
+    font-weight: 600;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    text-align: center;
+    margin: 28px 0 8px;
+  }
+  .bottom-nav a {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--module-teacher);
+    color: var(--primary-blue);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .bottom-nav a:hover {
+    background: rgba(22,160,133,0.18);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container {
+      padding: 12px 10px 30px;
+    }
+    .header {
+      padding: 28px 16px 24px;
+    }
+    .header h1 {
+      font-size: 1.2rem;
+    }
+    .header .subtitle {
+      font-size: 0.82rem;
+    }
+    .section-card,
+    .record-template {
+      padding: 18px 14px;
+    }
+    .rubric-table {
+      font-size: 0.75rem;
+    }
+    .rubric-table th,
+    .rubric-table td {
+      padding: 7px 6px;
+    }
+    .focus-list li {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .question-list li {
+      padding: 10px 12px;
+    }
+    .print-label {
+      position: static;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .signature-line {
+      flex-direction: column;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+    .breadcrumb,
+    .bottom-nav {
+      display: none;
+    }
+    .header {
+      background: none !important;
+      color: #000;
+      border: 2px solid #000;
+      border-radius: 0;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .header .badge {
+      background: none;
+      border: 1px solid #000;
+      color: #000;
+    }
+    .section-card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      border-radius: 0;
+      padding: 16px;
+      margin-bottom: 16px;
+      page-break-inside: avoid;
+    }
+    .section-card h2 {
+      color: #000;
+      border-bottom-color: #000;
+    }
+    .focus-list li {
+      background: none;
+      border: 1px solid #999;
+      border-left: 3px solid #000;
+      border-radius: 0;
+    }
+    .focus-number {
+      background: #000;
+    }
+    .rubric-table thead th {
+      background: #ddd !important;
+      color: #000 !important;
+    }
+    .rubric-table tbody td:first-child {
+      background: #f5f5f5;
+    }
+    .grade-badge {
+      border: 1px solid #000;
+      color: #000 !important;
+      background: none !important;
+    }
+    .question-list li {
+      background: none;
+      border: 1px solid #aaa;
+      border-radius: 0;
+      page-break-inside: avoid;
+    }
+    .question-list li::before {
+      background: #000;
+    }
+
+    /* Record template print */
+    .record-template {
+      box-shadow: none;
+      border: 2px solid #000;
+      border-radius: 0;
+      padding: 16px;
+      page-break-before: always;
+    }
+    .record-template h2 {
+      color: #000;
+      border-bottom-color: #000;
+    }
+    .print-label {
+      background: none;
+      color: #000;
+      border: 1px solid #000;
+      border-radius: 0;
+      font-size: 9pt;
+    }
+    .info-table th {
+      background: #eee;
+    }
+    .info-table td {
+      min-height: 28px;
+    }
+    .record-table thead th {
+      background: #ddd !important;
+      color: #000 !important;
+    }
+    .record-table tbody td:first-child {
+      background: #f5f5f5;
+    }
+    .record-table .blank-cell,
+    .record-table .wide-cell {
+      min-height: 36px;
+    }
+    .scoring-record-table thead th {
+      background: #ddd !important;
+      color: #000 !important;
+    }
+    .scoring-record-table tbody td:first-child {
+      background: #f5f5f5;
+    }
+    .scoring-record-table .grade-cell {
+      min-height: 30px;
+    }
+    .scoring-record-table .note-cell {
+      min-height: 30px;
+    }
+    .checkbox-box {
+      border-color: #000;
+      width: 14px;
+      height: 14px;
+    }
+    .footer {
+      color: #000;
+      border-top: 1px solid #000;
+      margin-top: 16px;
+      padding-top: 8px;
+      font-size: 9pt;
+    }
+  }
+
+  /* ── Hero Animations ── */
+  .hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-decoration:nth-child(1) { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+  .hero-decoration:nth-child(2) { width: 40px; height: 40px; top: 60%; right: 15%; animation-delay: 2s; }
+  .hero-decoration:nth-child(3) { width: 80px; height: 80px; bottom: 10%; left: 60%; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="index.html">主页</a>
+    <span class="sep">&gt;</span>
+    <span>教师区域</span>
+    <span class="sep">&gt;</span>
+    <span class="current">进阶推导展示方案</span>
+  </nav>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="hero-decoration">
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:40px;"><path d="M0,64 C200,100 400,20 600,64 C800,108 1000,20 1200,64 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.95)"></path></svg>
+  </div><div class="hero-decoration"></div><div class="hero-decoration"></div>
+    <div class="badge">教师用文档</div>
+    <h1>热力学第一定律 · 进阶模块<br>口试/推导展示方案</h1>
+      </div>
+
+  <!-- 一、实施方式 -->
+  <div class="section-card">
+    <h2>一、实施方式</h2>
+
+    <div class="impl-item">
+      <span class="label">形式：</span>学生在白纸上独立完成从微观模型到 \(U = \frac{3}{2}nRT\) 的完整推导，同时向教师口头解释每一步。
+    </div>
+
+    <div class="impl-item">
+      <span class="label">时长：</span>15&ndash;20 分钟
+    </div>
+
+    <div class="impl-item">
+      <h3>材料</h3>
+      <ul>
+        <li>学生自备：白纸（A4）、笔</li>
+        <li><span class="not-allowed">不允许使用</span>：任何参考资料、AI 工具、手机</li>
+      </ul>
+    </div>
+
+    <div class="impl-item">
+      <h3>评价重点</h3>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:8px;">教师重点观察学生是否：</p>
+      <ol class="focus-list">
+        <li>
+          <span class="focus-number">1</span>
+          <span class="focus-text"><strong>理解每步假设</strong><span class="dash"> &mdash;&mdash; </span>而非仅机械记忆推导步骤</span>
+        </li>
+        <li>
+          <span class="focus-number">2</span>
+          <span class="focus-text"><strong>能解释物理含义</strong><span class="dash"> &mdash;&mdash; </span>不只是写数学公式</span>
+        </li>
+        <li>
+          <span class="focus-number">3</span>
+          <span class="focus-text"><strong>有假设意识</strong><span class="dash"> &mdash;&mdash; </span>知道哪些结论依赖哪些假设</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 二、推导展示评分维度 -->
+  <div class="section-card">
+    <h2>二、推导展示评分维度</h2>
+    <div class="rubric-table-wrap">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>权重</th>
+            <th><span class="grade-badge grade-a">A</span> 优秀</th>
+            <th><span class="grade-badge grade-b">B</span> 合格</th>
+            <th><span class="grade-badge grade-c">C</span> 需补强</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>推导完整性</td>
+            <td>30%</td>
+            <td>完整推导从模型到 \(U=\frac{3}{2}nRT\)，无遗漏步骤</td>
+            <td>推导基本完整，有 1&ndash;2 个小跳跃但不影响逻辑链</td>
+            <td>推导不完整，缺少关键步骤（如统计平均、联立方程）</td>
+          </tr>
+          <tr>
+            <td>假设意识</td>
+            <td>30%</td>
+            <td>能主动标注每步用到的假设；能解释去掉假设的后果</td>
+            <td>能在追问下说出主要假设（弹性碰撞、无分子间力等）</td>
+            <td>无法说出推导依赖哪些假设，只是机械背诵步骤</td>
+          </tr>
+          <tr>
+            <td>物理理解</td>
+            <td>25%</td>
+            <td>能用物理语言解释每步含义（如&ldquo;\(\frac{1}{2}m\overline{v^2}\) 代表平均动能&rdquo;）</td>
+            <td>能解释大部分步骤的物理含义，个别步骤仅给出数学操作</td>
+            <td>无法解释步骤的物理含义，只能写公式</td>
+          </tr>
+          <tr>
+            <td>表达清晰度</td>
+            <td>15%</td>
+            <td>推导书写工整，口头解释条理清晰</td>
+            <td>书写基本可读，口头解释基本清楚</td>
+            <td>书写难以辨认，口头解释混乱</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 三、教师追问建议 -->
+  <div class="section-card">
+    <h2>三、教师追问建议</h2>
+    <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">在学生推导过程中或推导完成后，选择 2&ndash;3 个追问：</p>
+    <ol class="question-list">
+      <li>
+        <span class="q-text">&ldquo;你这一步用了什么假设？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 在任意关键步骤追问</span>
+      </li>
+      <li>
+        <span class="q-text">&ldquo;如果碰撞不是弹性的，这个推导会怎样？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 考察 H3 假设</span>
+      </li>
+      <li>
+        <span class="q-text">&ldquo;为什么可以用 \(v_x^2 = \frac{v^2}{3}\)？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 考察各向同性和统计平均</span>
+      </li>
+      <li>
+        <span class="q-text">&ldquo;为什么总动能等于内能？什么条件下这不成立？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 考察 H4 和单原子限制</span>
+      </li>
+      <li>
+        <span class="q-text">&ldquo;N<sub>2</sub> 的内能为什么不是 \(\frac{3}{2}nRT\)？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 考察自由度的理解</span>
+      </li>
+      <li>
+        <span class="q-text">&ldquo;如果容器不是立方体而是球形，结论会变吗？&rdquo;</span>
+        <span class="q-purpose">&mdash;&mdash; 考察对模型的灵活理解</span>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 四、记录模板 -->
+  <div class="record-template">
+    <span class="print-label">打印使用</span>
+    <h2>四、记录模板</h2>
+
+    <!-- Basic info -->
+    <table class="info-table">
+      <tr>
+        <th>学生姓名</th>
+        <td></td>
+      </tr>
+      <tr>
+        <th>日期</th>
+        <td></td>
+      </tr>
+      <tr>
+        <th>HTML 检测成绩</th>
+        <td>&emsp;&emsp;&emsp;/6</td>
+      </tr>
+    </table>
+
+    <!-- Derivation process record -->
+    <h3>推导过程记录</h3>
+    <div class="record-table-wrap">
+      <table class="record-table">
+        <thead>
+          <tr>
+            <th>步骤</th>
+            <th>是否完成</th>
+            <th>标注假设</th>
+            <th>口头解释质量</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>建立模型（列出假设）</td>
+            <td class="blank-cell"></td>
+            <td>&mdash;</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+          <tr>
+            <td>单粒子碰壁（\(\Delta p\), \(\Delta t\), \(F\), \(P_1\)）</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+          <tr>
+            <td>统计平均（\(v_x^2 = \frac{v^2}{3}\), \(N\) 粒子）</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+          <tr>
+            <td>\(3PV = Nm\overline{v^2}\)</td>
+            <td class="blank-cell"></td>
+            <td>&mdash;</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+          <tr>
+            <td>总动能 = 内能（\(U = \frac{3}{2}PV\)）</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+          <tr>
+            <td>联立 \(PV=nRT\) &rarr; \(U=\frac{3}{2}nRT\)</td>
+            <td class="blank-cell"></td>
+            <td>&mdash;</td>
+            <td class="blank-cell"></td>
+            <td class="blank-cell"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Follow-up questions record -->
+    <h3>追问记录</h3>
+    <div class="record-table-wrap">
+      <table class="record-table">
+        <thead>
+          <tr>
+            <th style="min-width:180px;">追问内容</th>
+            <th style="min-width:200px;">学生回答要点</th>
+            <th style="min-width:80px;">评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wide-cell" style="text-align:center;background:none;">&nbsp;</td>
+            <td class="wide-cell" style="background:none;">&nbsp;</td>
+            <td class="blank-cell" style="background:none;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="wide-cell" style="text-align:center;background:none;">&nbsp;</td>
+            <td class="wide-cell" style="background:none;">&nbsp;</td>
+            <td class="blank-cell" style="background:none;">&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Four-dimension scoring -->
+    <h3>四维度评分</h3>
+    <table class="scoring-record-table">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>评分 (A/B/C)</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>推导完整性</td>
+          <td class="grade-cell"></td>
+          <td class="note-cell"></td>
+        </tr>
+        <tr>
+          <td>假设意识</td>
+          <td class="grade-cell"></td>
+          <td class="note-cell"></td>
+        </tr>
+        <tr>
+          <td>物理理解</td>
+          <td class="grade-cell"></td>
+          <td class="note-cell"></td>
+        </tr>
+        <tr>
+          <td>表达清晰度</td>
+          <td class="grade-cell"></td>
+          <td class="note-cell"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Comprehensive judgment -->
+    <div class="judgment-section">
+      <h3>综合判定</h3>
+      <ul class="checkbox-list">
+        <li><span class="checkbox-box"></span> 通过</li>
+        <li><span class="checkbox-box"></span> 有条件通过（需补：________________________________）</li>
+        <li><span class="checkbox-box"></span> 需重新推导</li>
+      </ul>
+    </div>
+
+    <!-- Signature -->
+    <div class="signature-line">
+      <span>教师签名：__________________</span>
+      <span>日期：__________________</span>
+    </div>
+  </div>
+
+  <!-- Bottom navigation -->
+  <div class="bottom-nav">
+    <a href="index.html">&larr; 返回主页</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基础模块评价量规 · 热力学第一定律</title>
+<style>
+  :root {
+    --primary-blue: #00409A;
+    --secondary-blue: #0055B8;
+    --bright-blue: #006AD6;
+    --light-blue: #E6EEFF;
+    --module-teacher: #00B894;
+    --module-teacher-light: rgba(0, 184, 148, 0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-light: #86868b;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7fa;
+    --bg-light: #fafbfc;
+    --border-color: #e5e5e7;
+    --shadow-sm: 0 2px 8px rgba(0, 64, 154, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 64, 154, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 64, 154, 0.16);
+    --shadow-glow: 0 0 20px rgba(0, 64, 154, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --grade-a: #27ae60;
+    --grade-b: #2980b9;
+    --grade-c: #c0392b;
+  }
+
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ===== Header ===== */
+  .page-header {
+    background: linear-gradient(135deg, #00409A 0%, #0055B8 50%, #006AD6 100%);
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+    margin-bottom: 0;
+  
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 3px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .page-header .subtitle {
+    font-size: 0.92rem;
+    opacity: 0.85;
+    font-weight: 400;
+  
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  /* ===== Breadcrumb ===== */
+  .breadcrumb {
+    background: var(--bg-secondary);
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumb .sep {
+    margin: 0 6px;
+    color: #aaa;
+  }
+
+  .breadcrumb .current {
+    color: #333;
+    font-weight: 500;
+  }
+
+  /* ===== Sections ===== */
+  .section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px 28px 24px;
+    margin-top: 28px;
+    box-shadow: 0 1px 4px rgba(0, 64, 154, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--module-teacher);
+  }
+
+  .sub-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 24px 0 12px;
+  }
+
+  .section p, .section li {
+    margin-bottom: 8px;
+  }
+
+  .section ul, .section ol {
+    padding-left: 1.5em;
+  }
+
+  .section ul li {
+    list-style: disc;
+  }
+
+  /* ===== Tables ===== */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0 18px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 400px;
+  }
+
+  thead th {
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: #f8faf8;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fff;
+  }
+
+  tbody tr:hover {
+    background: #ecf5f0;
+  }
+
+  /* ===== Grade Badges ===== */
+  .grade {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  .grade-a {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #b7dfb9;
+  }
+
+  .grade-b {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+  }
+
+  .grade-c {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f1b0b7;
+  }
+
+  /* ===== Formula Box ===== */
+  .formula-box {
+    background: linear-gradient(135deg, #e8f5e9 0%, #e0f2f1 100%);
+    border-left: 4px solid var(--module-teacher);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+
+  .formula-box .formula {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-top: 6px;
+    word-break: break-all;
+  }
+
+  .formula-box .formula-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== Quick Rules ===== */
+  .quick-rules {
+    margin: 16px 0;
+  }
+
+  .quick-rule {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+  }
+
+  .quick-rule:last-child {
+    border-bottom: none;
+  }
+
+  .quick-rule-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-right: 12px;
+    margin-top: 1px;
+    color: #fff;
+  }
+
+  .icon-pass { background: #27ae60; }
+  .icon-fail { background: #e74c3c; }
+  .icon-warn { background: #f39c12; }
+
+  .quick-rule-text {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  /* ===== Warning Box ===== */
+  .warning-box {
+    background: #fff9e6;
+    border: 1px solid #f0d060;
+    border-left: 4px solid #e67e22;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+
+  .warning-box .warning-title {
+    font-weight: 700;
+    color: #e67e22;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .warning-box ul {
+    padding-left: 1.4em;
+    margin: 0;
+  }
+
+  .warning-box li {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #6b5400;
+  }
+
+  /* ===== Note Box ===== */
+  .note-box {
+    background: #eef6f3;
+    border-left: 4px solid var(--module-teacher);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    color: #444;
+  }
+
+  /* ===== Simple Rule Label ===== */
+  .simple-rule {
+    display: inline-block;
+    background: var(--module-teacher);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 10px 0;
+  }
+
+  /* ===== Bottom Nav ===== */
+  .bottom-nav {
+    max-width: 720px;
+    margin: 36px auto 0;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .bottom-nav a {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+  }
+
+  .bottom-nav a:hover {
+    background: var(--module-teacher);
+  }
+
+  /* ===== Footer ===== */
+  .page-footer {
+    text-align: center;
+    padding: 30px 20px 40px;
+    font-size: 0.82rem;
+    color: #999;
+  }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 480px) {
+    body { font-size: 14px; }
+
+    .page-header { padding: 36px 16px 30px; }
+    .page-header h1 { font-size: 1.3rem; }
+
+    .section { padding: 20px 16px 18px; margin-top: 20px; border-radius: 6px; }
+    .section-title { font-size: 1.08rem; }
+    .sub-section-title { font-size: 0.98rem; }
+
+    table { font-size: 0.82rem; min-width: 340px; }
+    thead th { padding: 8px 8px; }
+    tbody td { padding: 8px 8px; }
+
+    .formula-box { padding: 14px 16px; }
+    .formula-box .formula { font-size: 0.9rem; }
+
+    .breadcrumb { font-size: 0.8rem; padding: 8px 16px; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    body {
+      background: #fff;
+      color: #000;
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    .page-header {
+      background: none !important;
+      color: #000;
+      padding: 20px 0;
+      border-bottom: 2px solid #333;
+    }
+
+    .page-header h1 { color: #000; font-size: 16pt; }
+    .header-badge {
+      background: none;
+      border: 1px solid #666;
+      color: #333;
+    }
+    .page-header .subtitle { color: var(--text-secondary); }
+
+    .breadcrumb { display: none; }
+
+    .container { max-width: 100%; padding: 0; }
+
+    .section {
+      box-shadow: none;
+      border: none;
+      padding: 12px 0;
+      margin-top: 14px;
+      page-break-inside: avoid;
+    }
+
+    .section-title {
+      border-bottom-color: #333;
+      font-size: 13pt;
+      page-break-after: avoid;
+    }
+
+    .sub-section-title {
+      page-break-after: avoid;
+      font-size: 12pt;
+    }
+
+    table {
+      min-width: 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+
+    thead th {
+      background: #ddd !important;
+      color: #000;
+      border: 1px solid #999;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tbody td {
+      border: 1px solid #ccc;
+    }
+
+    tbody tr:nth-child(odd) { background: none !important; }
+    tbody tr:nth-child(even) { background: none !important; }
+    tbody tr:hover { background: none !important; }
+
+    .grade {
+      border: 1px solid #666;
+      background: none !important;
+      color: #000;
+    }
+
+    .formula-box {
+      background: none !important;
+      border: 1px solid #666;
+      border-left-width: 3px;
+    }
+
+    .warning-box {
+      background: none !important;
+      border: 1px solid #666;
+      border-left-width: 3px;
+    }
+
+    .note-box {
+      background: none !important;
+      border: 1px solid #999;
+      border-left-width: 3px;
+    }
+
+    .quick-rule-icon {
+      background: none !important;
+      border: 2px solid #333;
+      color: #000;
+    }
+
+    .bottom-nav { display: none; }
+
+    .page-footer {
+      color: var(--text-secondary);
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+
+    h2.section-title { page-break-before: auto; }
+
+    /* Force page breaks before major sections for cleaner print */
+    .section.print-break-before {
+      page-break-before: always;
+    }
+  }
+
+  /* ── Hero Animations ── */
+  .hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-decoration:nth-child(1) { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+  .hero-decoration:nth-child(2) { width: 40px; height: 40px; top: 60%; right: 15%; animation-delay: 2s; }
+  .hero-decoration:nth-child(3) { width: 80px; height: 80px; bottom: 10%; left: 60%; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="page-header">
+  <div class="header-badge">教师用文档
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:40px;"><path d="M0,64 C200,100 400,20 600,64 C800,108 1000,20 1200,64 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.95)"></path></svg>
+  </div>
+  <h1>热力学第一定律 &middot; 基础模块评价量规</h1>
+  </header>
+
+<!-- ===== Breadcrumb ===== -->
+<nav class="breadcrumb">
+  <a href="index.html">主页</a>
+  <span class="sep">&gt;</span>
+  <span>教师区域</span>
+  <span class="sep">&gt;</span>
+  <span class="current">评价量规</span>
+</nav>
+
+<!-- ===== Main Content ===== -->
+<div class="container">
+
+  <!-- 一、总评结构 -->
+  <section class="section">
+    <h2 class="section-title">一、总评结构</h2>
+    <p>基础模块总评由四个维度构成，权重之和 = 100%。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>权重</th>
+            <th>评价来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>概念理解</td>
+            <td>40%</td>
+            <td>C 检测成绩 + A 检测（口试）表现</td>
+          </tr>
+          <tr>
+            <td>AI 交互质量</td>
+            <td>25%</td>
+            <td>AI 对话记录（精选 3 段）+ 手写批注</td>
+          </tr>
+          <tr>
+            <td>概念图</td>
+            <td>15%</td>
+            <td>手绘概念关系图</td>
+          </tr>
+          <tr>
+            <td>学习反思</td>
+            <td>20%</td>
+            <td>学习反思日志（200&ndash;300 字）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 二、各维度评价标准 -->
+  <section class="section print-break-before">
+    <h2 class="section-title">二、各维度评价标准</h2>
+
+    <!-- 维度 1 -->
+    <h3 class="sub-section-title">维度 1：概念理解（权重 40%）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 120px;">等级</th>
+            <th>行为指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="grade grade-a">优秀 (A)</span></td>
+            <td>C 检测 &ge; 90%（7/7 或 6/7 且错题为综合题）；口试中能准确区分热量与内能、正确使用两种符号约定、能从微观角度解释热传导和做功</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-b">合格 (B)</span></td>
+            <td>C 检测 &ge; 86%（&ge; 6/7）；口试中大方向正确，偶有小的模糊点但能在追问后自行修正</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-c">需补强 (C)</span></td>
+            <td>C 检测 &lt; 86%（&lt; 6/7）；或口试中出现关键概念错误（如混淆热量和内能、符号约定使用错误且无法自行纠正）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>说明：</strong>
+      <ul style="margin-top: 6px;">
+        <li>只通过 C 检测但未参加口试的学生，该维度最高评 B</li>
+        <li>口试表现优秀可弥补 C 检测的边缘分数（如 C 检测 5/7 但口试优秀 &rarr; 综合评 B）</li>
+      </ul>
+    </div>
+
+    <!-- 维度 2 -->
+    <h3 class="sub-section-title">维度 2：AI 交互质量（权重 25%）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 120px;">等级</th>
+            <th>行为指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="grade grade-a">优秀 (A)</span></td>
+            <td>对话中出现以下行为中的 &ge; 3 项：①主动质疑 AI 的回答并给出自己的理由；②自己出题考 AI 并判断对错；③追问"为什么"超过 2 次；④要求 AI 用不同方式（类比/数学/图解）解释；⑤在批注中标注了 AI 回答中的疑点或错误</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-b">合格 (B)</span></td>
+            <td>按任务卡完成了 AI 对话（3 段对话记录齐全）；有基本批注（标注了自己的理解或疑问）；对话不是简单的一问一答，有至少 1 次追问</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-c">需补强 (C)</span></td>
+            <td>对话停留在"我问&mdash;AI 答"的单向模式；无批注或批注为无意义的标记；对话记录明显是复制粘贴题目让 AI 做，无自主思考痕迹</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 维度 3 -->
+    <h3 class="sub-section-title">维度 3：概念图（权重 15%）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 120px;">等级</th>
+            <th>行为指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="grade grade-a">优秀 (A)</span></td>
+            <td>图中包含 Q、W、&Delta;U、U（内能）四个核心量及它们的关系（&Delta;U = Q + W 或 &Delta;U = Q &minus; W）；箭头方向和正负号含义标注正确；包含至少 1 个具体例子或场景说明；有自己的补充内容（如微观机制、PV 图示意等）</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-b">合格 (B)</span></td>
+            <td>图中包含 Q、W、&Delta;U、U 四个核心量；基本关系正确（无方向性错误）；结构较完整，能看出物理量之间的逻辑</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-c">需补强 (C)</span></td>
+            <td>缺少核心物理量（如遗漏 W 或 U）；关系错误（如把 Q 和 U 画成同一个量）；结构混乱无法辨认逻辑</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 维度 4 -->
+    <h3 class="sub-section-title">维度 4：学习反思（权重 20%）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 120px;">等级</th>
+            <th>行为指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="grade grade-a">优秀 (A)</span></td>
+            <td>具体描述了自己的误解是什么（如"我以前以为热量就是内能"）；描述了发现误解的过程（如"在任务卡 2 的符号辨析中发现"）；描述了纠正误解后的新理解；能进行深层反思（如"这让我意识到学物理不能想当然"）</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-b">合格 (B)</span></td>
+            <td>能识别自己的困难点（如"我觉得符号约定很难"）；有具体的学习经历描述，不完全是空话；字数达到要求（200&ndash;300 字）</td>
+          </tr>
+          <tr>
+            <td><span class="grade grade-c">需补强 (C)</span></td>
+            <td>泛泛而谈（如"我学到了很多""热力学很有趣"）；无具体内容，无法看出真实的学习过程；字数严重不足；或明显由 AI 代写（文风不像学生、过于流畅工整）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AI 代写识别提示 -->
+    <div class="warning-box">
+      <div class="warning-title">AI 代写识别提示</div>
+      <ul>
+        <li>措辞过于书面化、使用教材式语言</li>
+        <li>反思内容与该学生的对话记录不对应（如反思中提到的误解在对话中未出现）</li>
+        <li>可在口试中追问："你反思里提到的那个误解，能具体说说当时的情况吗？"</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 三、门控判定规则 -->
+  <section class="section print-break-before">
+    <h2 class="section-title">三、门控判定规则</h2>
+
+    <p><strong>总评计算：</strong>将四维度的等级转化为分数：A = 3 分，B = 2 分，C = 1 分。</p>
+
+    <div class="formula-box">
+      <div class="formula-label">加权总分公式</div>
+      <div class="formula">加权总分 = 概念理解分 &times; 0.40 + AI 交互分 &times; 0.25 + 概念图分 &times; 0.15 + 反思分 &times; 0.20</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>加权总分</th>
+            <th>总评等级</th>
+            <th>判定</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>&ge; 2.5</td>
+            <td><span class="grade grade-a">A（优秀）</span></td>
+            <td>合格，可开启进阶模块</td>
+          </tr>
+          <tr>
+            <td>2.0 &ndash; 2.4</td>
+            <td><span class="grade grade-b">B（合格）</span></td>
+            <td>合格，可开启进阶模块</td>
+          </tr>
+          <tr>
+            <td>&lt; 2.0</td>
+            <td><span class="grade grade-c">C（需补强）</span></td>
+            <td>需针对性补强后重新提交</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="simple-rule">简化判定：总评 B 及以上 &rarr; 可开启进阶模块</div>
+
+    <h3 class="sub-section-title">快速判定规则</h3>
+    <div class="quick-rules">
+      <div class="quick-rule">
+        <div class="quick-rule-icon icon-pass">&check;</div>
+        <div class="quick-rule-text">四维度全 B 以上 &rarr; <strong>直接合格</strong></div>
+      </div>
+      <div class="quick-rule">
+        <div class="quick-rule-icon icon-fail">&times;</div>
+        <div class="quick-rule-text">概念理解维度为 C &rarr; <strong>不合格</strong>（无论其他维度如何，概念理解是底线）</div>
+      </div>
+      <div class="quick-rule">
+        <div class="quick-rule-icon icon-warn">!</div>
+        <div class="quick-rule-text">其他单一维度为 C、其余 B 以上 &rarr; <strong>教师酌情判定</strong>（建议补交该维度的产出物）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、特殊情况处理 -->
+  <section class="section print-break-before">
+    <h2 class="section-title">四、特殊情况处理</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 40%;">情况</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>学生只完成了部分产出物</td>
+            <td>已提交的产出物正常评分；缺失的产出物按 C 计入；鼓励补交</td>
+          </tr>
+          <tr>
+            <td>C 检测成绩合格但未提交其他产出物</td>
+            <td>总评最高 B&minus;（概念理解按 C 检测评，其他维度按 C 计）；通常不合格</td>
+          </tr>
+          <tr>
+            <td>口试中发现学生概念理解远超 C 检测表现</td>
+            <td>教师可将概念理解维度上调一级（需在记录表中注明理由）</td>
+          </tr>
+          <tr>
+            <td>学生申请重新提交产出物</td>
+            <td>允许一次重新提交机会（不包括 C 检测，C 检测可重考）</td>
+          </tr>
+          <tr>
+            <td>疑似 AI 代写反思</td>
+            <td>通过口试追问验证；若确认代写，该维度评 C 并教育引导</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 五、与其他评价环节的一致性说明 -->
+  <section class="section">
+    <h2 class="section-title">五、与其他评价环节的一致性说明</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>评价环节</th>
+            <th>本量规中的对应</th>
+            <th>一致性要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T1（C 检测）</td>
+            <td>概念理解维度的分数来源之一</td>
+            <td>C 检测 &ge; 6/7 &rarr; 概念理解至少 B</td>
+          </tr>
+          <tr>
+            <td>T4（A 检测/口试）</td>
+            <td>概念理解维度的补充来源</td>
+            <td>口试评分表的四维度与本量规的"概念理解"维度对齐</td>
+          </tr>
+          <tr>
+            <td>T2（任务卡要求的产出物）</td>
+            <td>AI 交互质量 + 概念图 + 反思</td>
+            <td>产出物格式要求与任务卡中的说明一致</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== Bottom Nav ===== -->
+<div class="bottom-nav">
+  <a href="index.html">&larr; 返回主页</a>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="page-footer">
+</footer>
+
+</body>
+</html>

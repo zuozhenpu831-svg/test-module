@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热力学第一定律 · 基础口试题库（教师用）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --primary-blue: #00409A;
+    --secondary-blue: #0055B8;
+    --bright-blue: #006AD6;
+    --light-blue: #E6EEFF;
+    --module-teacher: #00B894;
+    --module-teacher-light: rgba(0, 184, 148, 0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-light: #86868b;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f7fa;
+    --bg-light: #fafbfc;
+    --border-color: #e5e5e7;
+    --shadow-sm: 0 2px 8px rgba(0, 64, 154, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 64, 154, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 64, 154, 0.16);
+    --shadow-glow: 0 0 20px rgba(0, 64, 154, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --grade-a: #27ae60;
+    --grade-b: var(--secondary-blue);
+    --grade-c: #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .breadcrumb .sep {
+    margin: 0 6px;
+    opacity: 0.5;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 36px 20px 28px;
+    background: linear-gradient(135deg, #00409A 0%, #0055B8 50%, #006AD6 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header h1 {
+    font-size: 1.45rem;
+    animation: fadeInUp 0.8s ease-out;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .header .subtitle {
+    font-size: 0.88rem;
+    opacity: 0.8;
+  
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  /* Section headings */
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--module-teacher);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--module-teacher);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px rgba(0, 64, 154, 0.08);
+  
+    transition: var(--transition);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+  }
+  .card ul, .card ol {
+    padding-left: 20px;
+    font-size: 0.9rem;
+  }
+  .card li {
+    margin-bottom: 6px;
+  }
+  .card li strong {
+    color: var(--primary-blue);
+  }
+
+  /* Procedure flow */
+  .flow-steps {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: step;
+  }
+  .flow-steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .flow-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    background: var(--module-teacher);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Question cards */
+  .question-block {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 64, 154, 0.08);
+    border-left: 4px solid var(--module-teacher);
+    overflow: hidden;
+  }
+
+  .question-header {
+    padding: 18px 20px 14px;
+  }
+  .question-header .q-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--module-teacher);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.88rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+  }
+  .q-type-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .q-type-badge.concept {
+    background: rgba(41,128,185,0.12);
+    color: var(--primary-blue);
+  }
+  .q-type-badge.application {
+    background: rgba(230,126,34,0.12);
+    color: #a04000;
+  }
+  .q-type-badge.calculation {
+    background: rgba(142,68,173,0.12);
+    color: #6c3483;
+  }
+  .q-type-badge.open {
+    background: rgba(22,160,133,0.12);
+    color: #0e6655;
+  }
+
+  .question-stem {
+    background: #f0faf7;
+    border-left: 3px solid var(--module-teacher);
+    padding: 14px 16px;
+    margin: 0 20px 4px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem;
+    font-style: italic;
+    color: var(--primary-blue);
+    line-height: 1.75;
+  }
+
+  /* Details toggle for answer key */
+  .question-details {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .question-details summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary-blue);
+    user-select: none;
+    list-style: none;
+    transition: background 0.2s;
+  }
+  .question-details summary::-webkit-details-marker { display: none; }
+  .question-details summary::before {
+    content: "\25B6";
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .question-details[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .question-details summary:hover {
+    background: rgba(22,160,133,0.04);
+  }
+
+  .question-answer-content {
+    padding: 0 20px 18px;
+  }
+  .answer-section {
+    margin-bottom: 14px;
+  }
+  .answer-section-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .answer-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .answer-meta span {
+    background: var(--module-teacher-light);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .answer-points {
+    list-style: none;
+    padding-left: 0;
+  }
+  .answer-points li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+  }
+  .answer-points li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--grade-a);
+    font-weight: 700;
+  }
+  .followup-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .followup-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: #555;
+  }
+  .followup-list li::before {
+    content: "\21AA";
+    position: absolute;
+    left: 0;
+    color: var(--secondary-blue);
+  }
+  .difficulty-note {
+    background: #fef9e7;
+    border-left: 3px solid #f39c12;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    color: #7d6608;
+  }
+  .eval-note {
+    background: #eaf2f8;
+    border-left: 3px solid var(--grade-b);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    color: var(--primary-blue);
+  }
+
+  /* Scoring table */
+  .scoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+  }
+  .scoring-table th,
+  .scoring-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .scoring-table thead th {
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .scoring-table tbody th {
+    background: #f5f6f7;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 120px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .grade-badge.a { background: rgba(39,174,96,0.15); color: var(--grade-a); }
+  .grade-badge.b { background: rgba(41,128,185,0.15); color: var(--grade-b); }
+  .grade-badge.c { background: rgba(192,57,43,0.15); color: var(--grade-c); }
+
+  .judgment-box {
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 16px;
+    box-shadow: 0 2px 12px rgba(0, 64, 154, 0.08);
+    font-size: 0.88rem;
+  }
+  .judgment-box ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .judgment-box li {
+    margin-bottom: 6px;
+    padding-left: 8px;
+  }
+
+  /* Print record template */
+  .print-template {
+    border: 2px dashed var(--module-teacher);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-top: 20px;
+    position: relative;
+    background: var(--bg-primary);
+  }
+  .print-template-label {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--module-teacher);
+    color: #fff;
+    padding: 2px 14px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .print-template h3 {
+    font-size: 1rem;
+    color: var(--primary-blue);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
+  .record-table th,
+  .record-table td {
+    border: 1px solid #999;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .record-table th {
+    background: #f0f0f0;
+    font-weight: 600;
+    width: 130px;
+    white-space: nowrap;
+  }
+  .record-table td {
+    min-width: 120px;
+  }
+  .record-table .blank-line {
+    color: #ccc;
+    letter-spacing: 2px;
+  }
+
+  .record-table-wide {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+  .record-table-wide th,
+  .record-table-wide td {
+    border: 1px solid #999;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .record-table-wide th {
+    background: #f0f0f0;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .record-table-wide td {
+    min-height: 50px;
+    height: 50px;
+  }
+
+  .record-checkboxes {
+    font-size: 0.88rem;
+    margin: 16px 0;
+  }
+  .record-checkboxes label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: default;
+  }
+  .record-checkboxes .cb-box {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #999;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .record-signature {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 0.88rem;
+    padding-top: 16px;
+    border-top: 1px solid #ccc;
+  }
+  .record-signature span {
+    color: #999;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+  }
+  .bottom-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--secondary-blue);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .bottom-nav a:hover {
+    background: var(--module-teacher-light);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container { padding: 12px 10px 32px; }
+    .header { padding: 28px 14px 22px; }
+    .header h1 { font-size: 1.2rem; }
+    .header .badge { font-size: 0.72rem; padding: 2px 10px; }
+    .section-title { font-size: 1.05rem; }
+    .card { padding: 16px 14px; }
+    .question-header { padding: 14px 14px 10px; }
+    .question-stem { margin: 0 14px 4px; padding: 12px 12px; font-size: 0.88rem; }
+    .question-details summary { padding: 10px 14px; }
+    .question-answer-content { padding: 0 14px 14px; }
+    .scoring-table { font-size: 0.78rem; }
+    .scoring-table th, .scoring-table td { padding: 8px 8px; }
+    .print-template { padding: 18px 12px; }
+    .record-table, .record-table-wide { font-size: 0.78rem; }
+    .answer-meta { gap: 8px; }
+  }
+
+  /* Print styles */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    body {
+      background: #fff;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+    .breadcrumb, .bottom-nav, .footer {
+      display: none !important;
+    }
+    .header {
+      background: none !important;
+      color: #000;
+      border: 2px solid #333;
+      border-radius: 0;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .header .badge {
+      border-color: #333;
+      color: #333;
+    }
+    .header .subtitle { opacity: 1; color: #333; }
+    .card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .section-title {
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .section-title .num {
+      background: #333 !important;
+      color: #fff !important;
+    }
+    .question-block {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      border-left: 3px solid #333;
+      border-radius: 4px;
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+    .question-stem {
+      background: #f5f5f5;
+      border-left-color: #666;
+    }
+    .question-details[open] {
+      break-inside: avoid;
+    }
+    .q-type-badge {
+      border: 1px solid currentColor;
+    }
+    .scoring-table th,
+    .scoring-table td {
+      border: 1px solid #333 !important;
+    }
+    .scoring-table thead th {
+      background: #333 !important;
+      color: #fff !important;
+    }
+    .grade-badge {
+      border: 1px solid currentColor;
+    }
+
+    /* Print template section */
+    .print-template {
+      border: 2px solid #333;
+      border-radius: 0;
+      page-break-before: always;
+      page-break-inside: avoid;
+    }
+    .print-template-label {
+      background: #333;
+      color: #fff;
+      border-radius: 0;
+    }
+    .record-table th,
+    .record-table td,
+    .record-table-wide th,
+    .record-table-wide td {
+      border: 1px solid #333 !important;
+    }
+    .record-table th,
+    .record-table-wide th {
+      background: #eee !important;
+    }
+    .record-table td {
+      min-height: 30px;
+    }
+    .record-table-wide td {
+      min-height: 45px;
+      height: 45px;
+    }
+    .record-checkboxes .cb-box {
+      border-color: #333;
+    }
+    .judgment-box {
+      box-shadow: none;
+      border: 1px solid #ccc;
+    }
+  }
+
+  /* ── Hero Animations ── */
+  .hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-decoration:nth-child(1) { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+  .hero-decoration:nth-child(2) { width: 40px; height: 40px; top: 60%; right: 15%; animation-delay: 2s; }
+  .hero-decoration:nth-child(3) { width: 80px; height: 80px; bottom: 10%; left: 60%; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="index.html">主页</a>
+    <span class="sep">&gt;</span>
+    <span>教师区域</span>
+    <span class="sep">&gt;</span>
+    <span>基础口试题库</span>
+  </nav>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="hero-decoration">
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:40px;"><path d="M0,64 C200,100 400,20 600,64 C800,108 1000,20 1200,64 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.95)"></path></svg>
+  </div><div class="hero-decoration"></div><div class="hero-decoration"></div>
+    <div class="badge">教师用文档</div>
+    <h1>热力学第一定律 · 基础模块 A 检测（AI 口试）</h1>
+      </div>
+
+  <!-- 一、实施流程 -->
+  <div class="section-title"><span class="num">一</span>实施流程</div>
+
+  <div class="card">
+    <h3>适用对象</h3>
+    <ul>
+      <li>C 检测边缘分数（60%–79%）的学生</li>
+      <li>教师认为需要深入了解理解程度的学生</li>
+      <li>学生自愿申请口试以替代重考 C 检测</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>环境要求</h3>
+    <ul>
+      <li>教师或助教在场（1 对 1 或 1 对 2）</li>
+      <li>学生自备 AI 工具（手机/电脑均可）</li>
+      <li>准备纸笔（计算题需现场演算）</li>
+      <li>安静环境，时长 10–15 分钟</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>教师角色</h3>
+    <ul>
+      <li><strong>引导者</strong>：按题库提问，根据学生回答决定是否追问</li>
+      <li><strong>观察者</strong>：观察学生与 AI 交互时的批判性思维</li>
+      <li><strong>记录者</strong>：在记录表中实时标注评分</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>流程</h3>
+    <ol class="flow-steps">
+      <li>教师从题库中选取 2–3 道题（建议搭配：1 道概念 + 1 道应用 + 可选 1 道计算）</li>
+      <li>学生先口头作答，需要时可在纸上辅助</li>
+      <li>教师视情况追问 1–2 个问题</li>
+      <li>对于计算题，学生在纸上完成后向教师解释</li>
+      <li>教师在记录表中填写评价</li>
+    </ol>
+  </div>
+
+  <!-- 二、题库 -->
+  <div class="section-title"><span class="num">二</span>题库（共 6 题）</div>
+
+  <!-- 题目 1 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">1</span>
+        <span class="q-name">热量 vs 内能</span>
+        <span class="q-type-badge concept">概念题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "请向我解释，为什么热量不是一个系统可以'拥有'的东西，而内能是？用你自己的话。"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B2（内能的定义）</span>
+          <span>考察素养：③思辨力</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>热量是过程量，描述的是能量传递的"量"，只在传递发生时才有意义</li>
+            <li>内能是状态量，是系统在某一时刻所拥有的微观能量总和</li>
+            <li>不能说"系统含有 XX 焦耳的热量"，但可以说"系统的内能是 XX 焦耳"</li>
+          </ul>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">可追问方向</div>
+          <ul class="followup-list">
+            <li>"那如果我说'这杯水含有 1000 焦耳的热量'，这句话错在哪里？"</li>
+            <li>"热量和温度有什么区别？温度是状态量还是过程量？"</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 题目 2 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">2</span>
+        <span class="q-name">常见误区挑战</span>
+        <span class="q-type-badge concept">概念题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "有人说'摩擦生热违反了能量守恒定律，因为热是被创造出来的'。你怎么反驳？"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B1（能量守恒）、B2（内能）</span>
+          <span>考察素养：③思辨力、⑩协作与表达</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>摩擦做功不是创造能量，而是将机械能（动能）转化为内能</li>
+            <li>能量总量守恒：机械能减少 = 内能增加</li>
+            <li>"热"不是凭空产生的，是通过做功这种方式使微观粒子运动加剧</li>
+          </ul>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">可追问方向</div>
+          <ul class="followup-list">
+            <li>"从微观粒子的角度，摩擦时发生了什么？"</li>
+            <li>"那摩擦的热量能不能完全转回机械能？为什么？"（此问涉及热力学第二定律，学生能定性讨论即可）</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 题目 3 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">3</span>
+        <span class="q-name">真实场景分析</span>
+        <span class="q-type-badge application">应用题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "一个气球在太阳下膨胀了。请用热力学第一定律分析这个过程中 $Q$、$W$、$\Delta U$ 的变化。"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B3（第一定律）、B7（符号约定）</span>
+          <span>考察素养：⑨问题解决</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>系统：气球内的气体</li>
+            <li>$Q > 0$：气体从太阳辐射中吸热</li>
+            <li>$W$：气球膨胀，气体对外做功，讨论约定——若 $\Delta U = Q - W$，则 $W > 0$；若 $\Delta U = Q + W$，则 $W < 0$</li>
+            <li>$\Delta U$ 的方向取决于 $Q$ 和 $W$ 的相对大小（通常气球膨胀伴随温度升高，$\Delta U > 0$）</li>
+            <li>能明确说出自己用的是哪种符号约定</li>
+          </ul>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">可追问方向</div>
+          <ul class="followup-list">
+            <li>"如果气球在阴天（没有太阳辐射）突然破裂，气体自由膨胀到空气中，$Q$ 和 $W$ 各是多少？"</li>
+            <li>"你用的是哪种符号约定？请用另一种约定重新分析。"</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 题目 4 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">4</span>
+        <span class="q-name">PV 图分析</span>
+        <span class="q-type-badge application">应用题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "请在纸上画一个 PV 图，画出一个等压膨胀过程和一个等容加热过程。分别标注：哪个过程中系统对外做了功？功的大小在图上怎么看？"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B6（$W = P\Delta V$，PV 图）、B3</span>
+          <span>考察素养：⑨问题解决、⑤学习力</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>等压膨胀：PV 图上水平线，功 $= P\Delta V =$ 矩形面积</li>
+            <li>等容加热：PV 图上竖直线，功 $= 0$（体积不变）</li>
+            <li>能正确指出"PV 图下方面积 = 功"</li>
+            <li>画图基本准确（坐标轴标注 $P$ 和 $V$，箭头方向正确）</li>
+          </ul>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">可追问方向</div>
+          <ul class="followup-list">
+            <li>"如果有两条不同路径从 A 到 B，哪条做功更多？怎么在图上比较？"</li>
+            <li>"等温过程在 PV 图上是什么形状？"</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 题目 5 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">5</span>
+        <span class="q-name">计算题（现场演算）</span>
+        <span class="q-type-badge calculation">计算题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "一个绝热容器中的理想气体自由膨胀到真空（无阻力膨胀）。请回答：$Q = \;?$ &ensp; $W = \;?$ &ensp; $\Delta U = \;?$ &ensp; 温度变不变？"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B3、B7（综合计算）</span>
+          <span>考察素养：⑨问题解决</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>$Q = 0$（绝热，无热传递）</li>
+            <li>$W = 0$（自由膨胀到真空，无外界阻力，气体不对任何东西做功）</li>
+            <li>$\Delta U = Q + W = 0$（或 $Q - W = 0$，两种约定均可）</li>
+            <li>温度不变（$\Delta U = 0$ → 理想气体温度不变）</li>
+          </ul>
+        </div>
+        <div class="difficulty-note">
+          <strong>合格线说明</strong>：此题较难。学生能正确得到 $W = 0$ 并解释"因为没有阻力"即可合格。能进一步解释"温度不变是因为内能不变，而理想气体内能只取决于温度"为优秀。
+        </div>
+        <div class="answer-section" style="margin-top:14px;">
+          <div class="answer-section-label">可追问方向</div>
+          <ul class="followup-list">
+            <li>"为什么自由膨胀做的功是零？膨胀不是应该做功吗？"</li>
+            <li>"如果不是理想气体，自由膨胀后温度会变吗？为什么？"</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 题目 6 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-title-row">
+        <span class="q-number">6</span>
+        <span class="q-name">批判性思维题</span>
+        <span class="q-type-badge open">开放题</span>
+      </div>
+    </div>
+    <div class="question-stem">
+      "在学习过程中，你最初对热力学第一定律有什么误解？你是怎么发现并纠正的？"
+    </div>
+    <details class="question-details">
+      <summary>展开参考答案与追问方向</summary>
+      <div class="question-answer-content">
+        <div class="answer-meta">
+          <span>考察知识点：B2、B3</span>
+          <span>考察素养：③思辨力、②自我认知</span>
+        </div>
+        <div class="answer-section">
+          <div class="answer-section-label">合格回答要点</div>
+          <ul class="answer-points">
+            <li>能具体描述一个误解（而非泛泛而谈）</li>
+            <li>能说出是通过什么途径（与 AI 对话、做题、思考）发现误解的</li>
+            <li>能说出纠正后的正确理解</li>
+          </ul>
+        </div>
+        <div class="eval-note">
+          <strong>评价说明</strong>：此题无标准答案，主要考察自我反思能力。如果学生说"我没有任何误解"，追问："你觉得热量和内能的区别很直觉吗？大多数人第一次学的时候都会搞混。"
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 三、评分表 -->
+  <div class="section-title"><span class="num">三</span>评分表</div>
+
+  <div class="card" style="padding: 16px;">
+    <table class="scoring-table">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th><span class="grade-badge a">A</span> 优秀</th>
+          <th><span class="grade-badge b">B</span> 合格</th>
+          <th><span class="grade-badge c">C</span> 需补强</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>概念准确性（40%）</th>
+          <td>核心概念无误，能准确区分易混淆点（如热量 vs 内能、两种符号约定）</td>
+          <td>大方向正确，有小的模糊点但不影响整体理解</td>
+          <td>存在关键性概念错误（如混淆热量和内能、符号约定搞反）</td>
+        </tr>
+        <tr>
+          <th>推理过程（25%）</th>
+          <td>逻辑清晰，步骤完整，能用物理语言表达</td>
+          <td>能给出正确结果但推理有跳跃或表达不够清晰</td>
+          <td>推理混乱，无法给出推理过程，或只能背诵结论</td>
+        </tr>
+        <tr>
+          <th>应对追问（20%）</th>
+          <td>被追问后能进一步深化解释，甚至主动举例说明</td>
+          <td>被追问后能维持基本正确性，不自相矛盾</td>
+          <td>被追问后回答崩溃或前后矛盾</td>
+        </tr>
+        <tr>
+          <th>批判性思维（15%）</th>
+          <td>能主动指出 AI 可能的错误、自己的不确定性，或提出反问</td>
+          <td>能回应教师的质疑，表现出独立判断的意识</td>
+          <td>全盘接受所有说法，无独立判断</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="judgment-box">
+      <h3 style="font-size:0.95rem; margin-bottom:10px; color:var(--primary-blue);">综合判定</h3>
+      <ul>
+        <li>四维度均 B 及以上 → <strong style="color:var(--grade-a);">口试合格</strong></li>
+        <li>有 1 个 C 且其余 B 以上 → <strong style="color:#e67e22;">有条件合格</strong>（教师决定是否需要补测该维度）</li>
+        <li>有 2 个及以上 C → <strong style="color:var(--grade-c);">需补强</strong>，建议回到任务卡学习后重测</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 四、口试记录模板 -->
+  <div class="section-title"><span class="num">四</span>口试记录模板</div>
+
+  <div class="print-template">
+    <span class="print-template-label">打印使用</span>
+    <h3>热力学第一定律 · 基础模块 A 检测（AI 口试）记录表</h3>
+
+    <!-- Basic info -->
+    <table class="record-table">
+      <tr>
+        <th>学生姓名</th>
+        <td><span class="blank-line">________________</span></td>
+        <th>日期</th>
+        <td><span class="blank-line">________________</span></td>
+      </tr>
+      <tr>
+        <th>C 检测成绩</th>
+        <td><span class="blank-line">____</span>/7（<span class="blank-line">____</span>%）</td>
+        <th>选用题目</th>
+        <td>#<span class="blank-line">____</span>, #<span class="blank-line">____</span>, #<span class="blank-line">____</span></td>
+      </tr>
+    </table>
+
+    <!-- Per-question record -->
+    <h3 style="font-size:0.9rem; text-align:left; margin:18px 0 8px;">逐题记录</h3>
+    <table class="record-table-wide">
+      <thead>
+        <tr>
+          <th style="width:50px;">题号</th>
+          <th>学生回答要点（关键词记录）</th>
+          <th>追问内容</th>
+          <th>追问后表现</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>#</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>#</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Scoring dimensions -->
+    <h3 style="font-size:0.9rem; text-align:left; margin:18px 0 8px;">四维度评分</h3>
+    <table class="record-table-wide">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th style="width:100px;">评分（A/B/C）</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>概念准确性</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>推理过程</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>应对追问</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>批判性思维</td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Judgment checkboxes -->
+    <h3 style="font-size:0.9rem; text-align:left; margin:18px 0 8px;">综合判定</h3>
+    <div class="record-checkboxes">
+      <label><span class="cb-box"></span>口试合格</label>
+      <label><span class="cb-box"></span>有条件合格（需补测：<span class="blank-line">________________________</span>）</label>
+      <label><span class="cb-box"></span>需补强（建议回到任务卡 <span class="blank-line">________________________</span>）</label>
+    </div>
+
+    <!-- Signature -->
+    <div class="record-signature">
+      <div>教师签名：<span>______________</span></div>
+      <div>日期：<span>______________</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav">
+    <a href="index.html">&larr; 返回主页</a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="footer">
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Render KaTeX math
+  function renderMath() {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    } else {
+      setTimeout(renderMath, 200);
+    }
+  }
+  renderMath();
+});
+</script>
+</body>
+</html>
