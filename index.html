@@ -1,826 +1,540 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>热力学第一定律</title>
-<style>
-  :root {
-    /* Unified color system */
-    --primary-blue: #00409A;
-    --secondary-blue: #0055B8;
-    --bright-blue: #006AD6;
-    --light-blue: #E6EEFF;
-
-    --text-primary: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --text-light: #86868b;
-
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f7fa;
-    --bg-light: #fafbfc;
-
-    --border-color: #e5e5e7;
-    --radius: 20px;
-    --radius-sm: 12px;
-
-    --shadow-sm: 0 2px 8px rgba(0, 64, 154, 0.08);
-    --shadow-md: 0 4px 16px rgba(0, 64, 154, 0.12);
-    --shadow-lg: 0 8px 32px rgba(0, 64, 154, 0.16);
-    --shadow-glow: 0 0 20px rgba(0, 64, 154, 0.15);
-
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Module accent colors - still based on blue family */
-    --module-basic: var(--primary-blue);
-    --module-basic-light: rgba(0, 64, 154, 0.08);
-    --module-advanced: #6C5CE7;
-    --module-advanced-light: rgba(108, 92, 231, 0.08);
-    --module-experiment: #E67E22;
-    --module-experiment-light: rgba(230, 126, 34, 0.08);
-    --module-teacher: #00B894;
-    --module-teacher-light: rgba(0, 184, 148, 0.08);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    line-height: 1.7;
-    min-height: 100vh;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
-
-  .container {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 20px 60px;
-  }
-
-  /* ── Hero Header ── */
-  .hero-header {
-    text-align: center;
-    padding: 64px 24px 56px;
-    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--bright-blue) 100%);
-    color: #fff;
-    margin-bottom: 36px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background:
-      radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
-    animation: heroFloat 20s ease-in-out infinite;
-  }
-
-  @keyframes heroFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .hero-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 60px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23f5f7fa' d='M0,32L80,37.3C160,43,320,53,480,53.3C640,53,800,43,960,37.3C1120,32,1280,32,1360,32L1440,32L1440,60L0,60Z'/%3E%3C/svg%3E") bottom center no-repeat;
-    background-size: cover;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-school {
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    opacity: 0.8;
-    margin-bottom: 12px;
-    animation: fadeInUp 0.8s ease backwards;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.5px;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    animation: fadeInUp 0.8s ease 0.15s backwards;
-  }
-
-  .hero-subtitle {
-    font-size: 1.05rem;
-    font-weight: 400;
-    opacity: 0.9;
-    animation: fadeInUp 0.8s ease 0.3s backwards;
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── Flow Chart Section ── */
-  .section-card {
-    background: var(--bg-primary);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .section-card:hover {
-    box-shadow: var(--shadow-md);
-  }
-
-  .section-card h2 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--primary-blue);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-card h2 .icon {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-  }
-
-  /* Flow chart */
-  .flow-chart {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    align-items: center;
-  }
-  .flow-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: 100%;
-  }
-  .flow-node {
-    padding: 8px 16px;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
-    transition: var(--transition);
-  }
-  .flow-node:hover {
-    transform: translateY(-2px);
-  }
-  .flow-node.blue {
-    background: var(--light-blue);
-    color: var(--primary-blue);
-    border: 1px solid rgba(0, 64, 154, 0.2);
-  }
-  .flow-node.purple {
-    background: var(--module-advanced-light);
-    color: var(--module-advanced);
-    border: 1px solid rgba(108, 92, 231, 0.2);
-  }
-  .flow-node.green {
-    background: var(--module-teacher-light);
-    color: #00896a;
-    border: 1px solid rgba(0, 184, 148, 0.2);
-  }
-  .flow-node.orange {
-    background: rgba(230, 126, 34, 0.08);
-    color: #a04000;
-    border: 1px solid rgba(230, 126, 34, 0.2);
-  }
-  .flow-arrow {
-    font-size: 1.2rem;
-    color: var(--text-light);
-    flex-shrink: 0;
-  }
-  .flow-arrow.down {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 4px 0;
-  }
-  .flow-branch {
-    background: var(--bg-secondary);
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 10px 16px;
-    margin-top: 8px;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-align: center;
-    width: 100%;
-  }
-
-  /* ── Module Cards ── */
-  .module-card {
-    background: var(--bg-primary);
-    border-radius: var(--radius);
-    padding: 0;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-color);
-    transition: var(--transition-slow);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .module-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
-  }
-
-  /* Gradient top accent bar */
-  .module-accent {
-    height: 4px;
-    width: 100%;
-  }
-  .module-card.basic .module-accent {
-    background: linear-gradient(90deg, var(--primary-blue), var(--bright-blue));
-  }
-  .module-card.advanced .module-accent {
-    background: linear-gradient(90deg, #6C5CE7, #a29bfe);
-  }
-  .module-card.experiment .module-accent {
-    background: linear-gradient(90deg, #E67E22, #f0a04b);
-  }
-
-  /* Hover glow effect (matching school website cards) */
-  .module-glow {
-    position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(0, 64, 154, 0.08) 0%, transparent 70%);
-    opacity: 0;
-    transition: var(--transition-slow);
-    pointer-events: none;
-  }
-  .module-card:hover .module-glow {
-    opacity: 1;
-  }
-
-  /* Gradient border effect on hover */
-  .module-border-effect {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-    padding: 1px;
-    background: linear-gradient(135deg, var(--secondary-blue), var(--bright-blue), var(--primary-blue));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: var(--transition);
-    pointer-events: none;
-  }
-  .module-card:hover .module-border-effect {
-    opacity: 1;
-  }
-  .module-card.experiment .module-border-effect {
-    background: linear-gradient(135deg, #E67E22, #f0a04b, #d35400);
-  }
-  .module-card:hover {
-    border-color: transparent;
-  }
-
-  .module-body {
-    padding: 28px 24px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .module-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  .module-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: var(--transition);
-  }
-  .module-card.basic .module-icon {
-    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-    box-shadow: 0 4px 12px rgba(0, 64, 154, 0.25);
-  }
-  .module-card.advanced .module-icon {
-    background: linear-gradient(135deg, #6C5CE7, #a29bfe);
-    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);
-  }
-  .module-card.experiment .module-icon {
-    background: linear-gradient(135deg, #E67E22, #f0a04b);
-    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.25);
-  }
-  .module-card.experiment .module-icon svg {
-    width: 30px;
-    height: 30px;
-  }
-  .module-card:hover .module-icon {
-    transform: scale(1.1) rotate(3deg);
-  }
-
-  .module-icon svg {
-    width: 22px;
-    height: 22px;
-    stroke: #fff;
-    fill: none;
-    stroke-width: 1.8;
-  }
-
-  .module-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    transition: var(--transition);
-  }
-  .module-card.basic .module-title { color: var(--text-primary); }
-  .module-card.advanced .module-title { color: var(--text-primary); }
-  .module-card.experiment .module-title { color: var(--text-primary); }
-  .module-card.basic:hover .module-title { color: var(--primary-blue); }
-  .module-card.advanced:hover .module-title { color: #6C5CE7; }
-  .module-card.experiment:hover .module-title { color: #E67E22; }
-
-  .module-desc {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    line-height: 1.7;
-  }
-
-  .module-prerequisite {
-    font-size: 0.82rem;
-    color: #6C5CE7;
-    background: var(--module-advanced-light);
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .module-card.experiment .module-prerequisite {
-    color: #a04000;
-    background: var(--module-experiment-light);
-  }
-
-  /* ── Link List ── */
-  .link-list { list-style: none; }
-  .link-list li { margin-bottom: 6px; }
-  .link-list a {
-    display: flex;
-    align-items: center;
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: var(--transition);
-    border: 1px solid transparent;
-  }
-  .link-list a:hover {
-    transform: translateX(4px);
-  }
-
-  /* Basic module links */
-  .module-card.basic .link-list a {
-    color: var(--primary-blue);
-    background: var(--module-basic-light);
-  }
-  .module-card.basic .link-list a:hover {
-    background: var(--light-blue);
-    border-color: rgba(0, 64, 154, 0.15);
-    box-shadow: var(--shadow-sm);
-  }
-
-  /* Advanced module links */
-  .module-card.advanced .link-list a {
-    color: #6C5CE7;
-    background: var(--module-advanced-light);
-  }
-  .module-card.advanced .link-list a:hover {
-    background: rgba(108, 92, 231, 0.12);
-    border-color: rgba(108, 92, 231, 0.15);
-    box-shadow: 0 2px 8px rgba(108, 92, 231, 0.1);
-  }
-
-  /* Experiment module links */
-  .module-card.experiment .link-list a {
-    color: #a04000;
-    background: var(--module-experiment-light);
-  }
-  .module-card.experiment .link-list a:hover {
-    background: rgba(230, 126, 34, 0.12);
-    border-color: rgba(230, 126, 34, 0.15);
-    box-shadow: 0 2px 8px rgba(230, 126, 34, 0.1);
-  }
-
-  .link-list .icon {
-    margin-right: 10px;
-    font-size: 1.1rem;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    flex-shrink: 0;
-  }
-  .module-card.basic .link-list .icon {
-    background: rgba(0, 64, 154, 0.1);
-  }
-  .module-card.advanced .link-list .icon {
-    background: rgba(108, 92, 231, 0.1);
-  }
-  .module-card.experiment .link-list .icon {
-    background: rgba(230, 126, 34, 0.1);
-  }
-
-  .link-list .arrow {
-    margin-left: auto;
-    opacity: 0.3;
-    font-size: 1.2rem;
-    transition: var(--transition);
-  }
-  .link-list a:hover .arrow {
-    opacity: 0.7;
-    transform: translateX(2px);
-  }
-
-  /* ── Teacher Section ── */
-  .teacher-section {
-    background: var(--bg-primary);
-    border-radius: var(--radius);
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-    transition: var(--transition);
-  }
-  .teacher-section:hover {
-    box-shadow: var(--shadow-md);
-  }
-
-  .teacher-accent {
-    height: 4px;
-    background: linear-gradient(90deg, var(--module-teacher), #55efc4);
-  }
-
-  .teacher-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 20px 24px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    text-align: left;
-    transition: var(--transition);
-  }
-  .teacher-toggle:hover {
-    background: var(--module-teacher-light);
-  }
-  .teacher-toggle .toggle-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .teacher-toggle .toggle-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--module-teacher), #55efc4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 12px rgba(0, 184, 148, 0.25);
-    transition: var(--transition);
-  }
-  .teacher-toggle:hover .toggle-icon {
-    transform: scale(1.05);
-  }
-  .teacher-toggle .chevron {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 0.8rem;
-    color: var(--text-light);
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--bg-secondary);
-  }
-  .teacher-toggle.open .chevron {
-    transform: rotate(180deg);
-  }
-
-  .teacher-content {
-    display: none;
-    padding: 0 24px 24px;
-  }
-  .teacher-content.open {
-    display: block;
-    animation: slideDown 0.3s ease;
-  }
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .teacher-content .link-list a {
-    color: #00896a;
-    background: var(--module-teacher-light);
-  }
-  .teacher-content .link-list a:hover {
-    background: rgba(0, 184, 148, 0.12);
-    border-color: rgba(0, 184, 148, 0.15);
-    box-shadow: 0 2px 8px rgba(0, 184, 148, 0.1);
-  }
-  .teacher-content .link-list .icon {
-    background: rgba(0, 184, 148, 0.1);
-  }
-
-  /* ── Footer ── */
-  .footer {
-    text-align: center;
-    padding: 32px 20px;
-    font-size: 0.82rem;
-    color: var(--text-light);
-    border-top: 1px solid var(--border-color);
-    margin-top: 16px;
-  }
-  .footer .school-name {
-    color: var(--primary-blue);
-    font-weight: 600;
-  }
-
-  /* ── Scroll-reveal animation classes ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 480px) {
-    .hero-header { padding: 48px 20px 44px; }
-    .hero-title { font-size: 1.5rem; }
-    .hero-school { font-size: 0.75rem; letter-spacing: 2px; }
-    .hero-subtitle { font-size: 0.95rem; }
-    .flow-row { gap: 4px; }
-    .flow-node { font-size: 0.75rem; padding: 6px 10px; }
-    .flow-arrow { font-size: 1rem; }
-    .module-body { padding: 20px 16px; }
-    .section-card { padding: 20px 16px; }
-    .container { padding: 0 12px 40px; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Infinite and Beyond | 超越无限</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Starfield Background -->
+    <div class="starfield" id="starfield"></div>
 
-  <!-- Hero Header -->
-  <div class="hero-header">
-    <div class="hero-content">
-      <h1 class="hero-title">热力学第一定律</h1>
-      <div class="hero-subtitle"></div>
-    </div>
-  </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-symbol">∞</span>
+                    <span class="logo-text">To Infinite and Beyond</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active">Home <span class="nav-chinese">首页</span></a></li>
+                <li class="nav-item"><a href="#vision" class="nav-link">Vision <span class="nav-chinese">愿景</span></a></li>
+                <li class="nav-item"><a href="#dictionary" class="nav-link">Dictionary <span class="nav-chinese">词典</span></a></li>
+                <li class="nav-item"><a href="#codebook" class="nav-link">Codebook <span class="nav-chinese">密码本</span></a></li>
+                <li class="nav-item"><a href="#coordinates" class="nav-link">Coordinates <span class="nav-chinese">坐标</span></a></li>
+                <li class="nav-item"><a href="#philosophy" class="nav-link">Philosophy <span class="nav-chinese">哲思</span></a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
 
-  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-particles"></div>
+        <div class="hero-content">
+            <div class="signal-animation">
+                <span class="signal-dot"></span>
+                <span class="signal-wave"></span>
+                <span class="signal-wave"></span>
+                <span class="signal-wave"></span>
+            </div>
+            <h1 class="hero-title">To Infinite and Beyond</h1>
+            <p class="hero-subtitle">超越无限</p>
+            <div class="hero-tagline">
+                <p class="hero-description">A Universal Language for Interstellar Communication</p>
+                <p class="hero-description-cn">一种用于星际交流的宇宙语言</p>
+            </div>
+            <div class="binary-stream">
+                <span>1 0.5 0.11 0.5 1 0.5 0.15 0.5 10 0.5 0.9</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
 
-    <!-- Learning Flow Chart -->
-    <div class="section-card reveal">
-      <h2>
-        <span class="icon">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </span>
-        学习流程
-      </h2>
-      <div class="flow-chart">
-        <div class="flow-row">
-          <div class="flow-node blue">驱动问题</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node blue">概念建构（任务卡1-4）</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node blue">应用深化</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node orange">C检测</div>
+    <!-- Vision Section -->
+    <section class="vision" id="vision">
+        <div class="container">
+            <div class="vision-header">
+                <span class="section-label">Our Vision</span>
+                <h2 class="section-title">When We Look Up at the Stars</h2>
+                <p class="section-title-cn">当我们仰望星空</p>
+            </div>
+            <div class="vision-content">
+                <div class="vision-text">
+                    <p class="vision-quote">"We are a way for the cosmos to know itself."</p>
+                    <p class="vision-quote-author">— Carl Sagan</p>
+                    <p class="vision-description">
+                        For millennia, humanity has gazed at the night sky with wonder and curiosity.
+                        We have always asked: Are we alone? If not, how could we ever communicate
+                        with minds utterly different from our own?
+                    </p>
+                    <p class="vision-description-cn">
+                        千百年来，人类怀着好奇与敬畏仰望星空。我们始终追问：我们是否孤独？
+                        如果不是，我们如何与完全不同的智慧生命交流？
+                    </p>
+                    <p class="vision-description">
+                        This project answers that question through electromagnetic waves — the only
+                        messenger that can traverse the cosmic void. Binary pulses of light become
+                        our alphabet, physics becomes our grammar, and mathematics becomes our shared truth.
+                    </p>
+                    <p class="vision-description-cn">
+                        这个项目通过电磁波来回答这个问题——这是唯一能穿越宇宙虚空的信使。
+                        光的二进制脉冲成为我们的字母，物理成为我们的语法，数学成为我们共同的真理。
+                    </p>
+                </div>
+                <div class="vision-visual">
+                    <div class="binary-star-system">
+                        <div class="binary-center"></div>
+                        <!-- Binary stars orbit -->
+                        <div class="binary-orbit">
+                            <div class="star star-a"></div>
+                            <div class="star star-b"></div>
+                        </div>
+                        <div class="binary-glow glow-a"></div>
+                        <div class="binary-glow glow-b"></div>
+                        <div class="orbit-trail orbit-trail-stars"></div>
+                        <!-- Planet 1 - Inner orbit -->
+                        <div class="planet-orbit planet-orbit-1">
+                            <div class="planet planet-1"></div>
+                        </div>
+                        <div class="orbit-trail orbit-trail-planet-1"></div>
+                        <!-- Planet 2 - Outer orbit -->
+                        <div class="planet-orbit planet-orbit-2">
+                            <div class="planet planet-2"></div>
+                        </div>
+                        <div class="orbit-trail orbit-trail-planet-2"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="flow-arrow down">↓</div>
-        <div class="flow-row">
-          <div class="flow-node green">提交产出物</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node green">教师评价</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node purple">进阶模块</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node purple">进阶检测</div>
-        </div>
-        <div class="flow-branch">
-          C检测 ≥ 6/7（86%）→ 继续提交产出物 &nbsp;|&nbsp; C检测 &lt; 6/7 → 回顾薄弱环节后重测
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Basic Module Card -->
-    <div class="module-card basic reveal">
-      <div class="module-accent"></div>
-      <div class="module-glow"></div>
-      <div class="module-border-effect"></div>
-      <div class="module-body">
-        <div class="module-header">
-          <div class="module-icon">
-            <svg viewBox="0 0 24 24"><path d="M14.5 14.5V5a2.5 2.5 0 00-5 0v9.5"/><path d="M16 16a4 4 0 11-8 0 4 4 0 018 0z"/><line x1="12" y1="12" x2="12" y2="16"/><circle cx="12" cy="16" r="1.5" fill="#fff" stroke="none"/></svg>
-          </div>
-          <h3 class="module-title">基础模块</h3>
-        </div>
-        <p class="module-desc">从能量守恒到热力学第一定律——理解 ΔU = Q + W 的物理含义，掌握 PV 图分析和综合计算。</p>
-        <ul class="link-list">
-          <li><a href="basic-task-cards.html"><span class="icon">📋</span>学习任务卡<span class="arrow">›</span></a></li>
-          <li><a href="basic-ai-guide.html"><span class="icon">🤖</span>AI 交互指南<span class="arrow">›</span></a></li>
-          <li><a href="basic-ai-guide-claude-code.html"><span class="icon">💻</span>Claude Code 补充指南<span class="arrow">›</span></a></li>
-          <li><a href="basic-test.html"><span class="icon">✏️</span>基础检测（C检测）<span class="arrow">›</span></a></li>
-        </ul>
-      </div>
-    </div>
+    <!-- Core Principles Section -->
+    <section class="principles" id="principles">
+        <div class="container">
+            <span class="section-label">Core Principles</span>
+            <h2 class="section-title">The Foundation of Universal Understanding</h2>
+            <p class="section-title-cn">宇宙理解的基石</p>
 
-    <!-- Experiment Module Card -->
-    <div class="module-card experiment reveal">
-      <div class="module-accent"></div>
-      <div class="module-glow"></div>
-      <div class="module-border-effect"></div>
-      <div class="module-body">
-        <div class="module-header">
-          <div class="module-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="7.2" stroke="#fff" stroke-width="1" opacity="0.6"/><circle cx="12" cy="12" r="1.5" stroke="#fff" stroke-width="1" fill="rgba(255,255,255,0.2)"/><line x1="12" y1="4.8" x2="12" y2="10.5" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="12" y1="13.5" x2="12" y2="19.2" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="5.8" y1="8.4" x2="10.6" y2="11.2" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="13.4" y1="12.8" x2="18.2" y2="15.6" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="5.8" y1="15.6" x2="10.6" y2="12.8" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="13.4" y1="11.2" x2="18.2" y2="8.4" stroke="#fff" stroke-width="1" opacity="0.5"/></svg>
-          </div>
-          <h3 class="module-title">跨学科探究实验</h3>
-        </div>
-        <p class="module-desc">气泡水果——用干冰、亨利定律和热力学第一定律，让水果变成汽水。</p>
-        <div class="module-prerequisite">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          前置条件：完成基础模块全部四张任务卡
-        </div>
-        <ul class="link-list">
-          <li><a href="experiment-bubble-fruit.html"><span class="icon">🧪</span>气泡水果实验<span class="arrow">›</span></a></li>
-        </ul>
-      </div>
-    </div>
+            <div class="principles-grid">
+                <div class="principle-card" data-aos="fade-up">
+                    <div class="card-glow"></div>
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                        </svg>
+                    </div>
+                    <h3 class="principle-title">Electromagnetic Waves</h3>
+                    <p class="principle-title-cn">电磁波编码</p>
+                    <p class="principle-desc">Complete cycle = 1, Empty cycle = 0</p>
+                    <p class="principle-desc">Partial cycle (0.5) = Symbol separator</p>
+                    <p class="principle-desc-cn">完整周期=1，空周期=0，部分周期=分隔符</p>
+                    <div class="card-border"></div>
+                </div>
 
-    <!-- Advanced Module Card -->
-    <div class="module-card advanced reveal">
-      <div class="module-accent"></div>
-      <div class="module-glow"></div>
-      <div class="module-border-effect"></div>
-      <div class="module-body">
-        <div class="module-header">
-          <div class="module-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" fill="#fff" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
-          </div>
-          <h3 class="module-title">进阶模块</h3>
-        </div>
-        <p class="module-desc">从微观粒子的碰撞出发，亲手推导出 U = 3/2 nRT —— 体验物理学的简洁之美。</p>
-        <div class="module-prerequisite">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          前置条件：需通过基础模块评价（总评 B 及以上）
-        </div>
-        <ul class="link-list">
-          <li><a href="advanced-task-cards.html"><span class="icon">📋</span>学习任务卡<span class="arrow">›</span></a></li>
-          <li><a href="advanced-test.html"><span class="icon">✏️</span>进阶检测<span class="arrow">›</span></a></li>
-        </ul>
-      </div>
-    </div>
+                <div class="principle-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-glow"></div>
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="principle-title">Self-Explanatory Codebooks</h3>
+                    <p class="principle-title-cn">自解释密码本</p>
+                    <p class="principle-desc">Each new symbol defined through examples using only established symbols</p>
+                    <p class="principle-desc-cn">每个新符号通过已知符号的示例来定义</p>
+                    <div class="card-border"></div>
+                </div>
 
-    <!-- Teacher Section (collapsible) -->
-    <div class="teacher-section reveal">
-      <div class="teacher-accent"></div>
-      <button class="teacher-toggle" onclick="toggleTeacher(this)" aria-expanded="false">
-        <span class="toggle-left">
-          <span class="toggle-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          </span>
-          教师区域
-        </span>
-        <span class="chevron">▼</span>
-      </button>
-      <div class="teacher-content" id="teacherContent">
-        <ul class="link-list">
-          <li><a href="teacher-rubric.html"><span class="icon">📊</span>基础模块评价量规<span class="arrow">›</span></a></li>
-          <li><a href="teacher-oral-exam-basic.html"><span class="icon">🎤</span>基础口试题库<span class="arrow">›</span></a></li>
-          <li><a href="teacher-oral-exam-advanced.html"><span class="icon">📝</span>进阶推导展示方案<span class="arrow">›</span></a></li>
-        </ul>
-      </div>
-    </div>
+                <div class="principle-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-glow"></div>
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="principle-title">Planck Units</h3>
+                    <p class="principle-title-cn">普朗克单位制</p>
+                    <p class="principle-desc">Universal measurement based on c, G, ℏ — constants any civilization must know</p>
+                    <p class="principle-desc-cn">基于c、G、ℏ的通用测量系统</p>
+                    <div class="card-border"></div>
+                </div>
+
+                <div class="principle-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-glow"></div>
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 12l2 2 4-4"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="principle-title">Unique Interpretation</h3>
+                    <p class="principle-title-cn">唯一解读性</p>
+                    <p class="principle-desc">Multiple examples + boundary cases = only one possible meaning</p>
+                    <p class="principle-desc-cn">多个示例+边界条件=唯一正确含义</p>
+                    <div class="card-border"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dictionary Section -->
+    <section class="dictionary" id="dictionary">
+        <div class="container">
+            <span class="section-label">Universal Dictionary</span>
+            <h2 class="section-title">The Vocabulary of the Cosmos</h2>
+            <p class="section-title-cn">宇宙的词汇</p>
+            <p class="section-intro">
+                Each "word" is a partial electromagnetic wave cycle — a symbol that carries meaning across the stars.
+                <span class="cn">每个"词汇"是一段电磁波——一个能跨越星际传递意义的符号。</span>
+            </p>
+
+            <div class="dictionary-links">
+                <a href="mathematics.html" class="dictionary-card">
+                    <div class="dict-card-glow"></div>
+                    <div class="dict-icon">
+                        <span class="dict-symbol">0.1x</span>
+                    </div>
+                    <div class="dict-content">
+                        <h3>Mathematics</h3>
+                        <p class="cn-title">数学符号</p>
+                        <p class="dict-desc">The language of logic — addition, subtraction, comparison, sets, and unknowns</p>
+                        <p class="dict-desc cn">逻辑的语言——加减乘除、比较、集合与未知数</p>
+                    </div>
+                    <div class="dict-arrow">→</div>
+                </a>
+
+                <a href="matter.html" class="dictionary-card">
+                    <div class="dict-card-glow"></div>
+                    <div class="dict-icon">
+                        <span class="dict-symbol">0.2x</span>
+                    </div>
+                    <div class="dict-content">
+                        <h3>Matter</h3>
+                        <p class="cn-title">物质符号</p>
+                        <p class="dict-desc">118 elements, ions, and nuclear reactions — the building blocks of reality</p>
+                        <p class="dict-desc cn">118种元素、离子与核反应——现实的基本构件</p>
+                    </div>
+                    <div class="dict-arrow">→</div>
+                </a>
+
+                <a href="physics.html" class="dictionary-card">
+                    <div class="dict-card-glow"></div>
+                    <div class="dict-icon">
+                        <span class="dict-symbol">0.3x</span>
+                    </div>
+                    <div class="dict-content">
+                        <h3>Physics Units</h3>
+                        <p class="cn-title">物理单位</p>
+                        <p class="dict-desc">Universal constants and Planck units — the fabric of spacetime itself</p>
+                        <p class="dict-desc cn">宇宙常数与普朗克单位——时空本身的结构</p>
+                    </div>
+                    <div class="dict-arrow">→</div>
+                </a>
+
+                <a href="quantities.html" class="dictionary-card">
+                    <div class="dict-card-glow"></div>
+                    <div class="dict-icon">
+                        <span class="dict-symbol">0.4x</span>
+                    </div>
+                    <div class="dict-content">
+                        <h3>Physical Quantities</h3>
+                        <p class="cn-title">物理量</p>
+                        <p class="dict-desc">Velocity, displacement, time — the measurable aspects of motion and change</p>
+                        <p class="dict-desc cn">速度、位移、时间——运动和变化的可测量方面</p>
+                    </div>
+                    <div class="dict-arrow">→</div>
+                </a>
+
+                <a href="interrogatives.html" class="dictionary-card">
+                    <div class="dict-card-glow"></div>
+                    <div class="dict-icon">
+                        <span class="dict-symbol">0.5x</span>
+                    </div>
+                    <div class="dict-content">
+                        <h3>Interrogatives</h3>
+                        <p class="cn-title">疑问词</p>
+                        <p class="dict-desc">An open series — from statement to query, the leap to a self-verifying language</p>
+                        <p class="dict-desc cn">开放系列——从陈述到提问，迈向可自验证的语言</p>
+                    </div>
+                    <div class="dict-arrow">→</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Codebook Section -->
+    <section class="codebook" id="codebook">
+        <div class="container">
+            <span class="section-label">Codebook Design</span>
+            <h2 class="section-title">The Art of Self-Explanation</h2>
+            <p class="section-title-cn">自解释的艺术</p>
+            <p class="section-intro">
+                How do you teach a symbol to someone who shares no language with you? Through pure logic and example.
+                <span class="cn">如何向一个与你毫无共同语言的对象教授一个符号？通过纯粹的逻辑与示例。</span>
+            </p>
+
+            <div class="codebook-preview">
+                <div class="codebook-example-mini">
+                    <h4>Example: Teaching "Greater Than" (>)</h4>
+                    <p class="cn">示例：教授"大于"符号</p>
+                    <div class="example-steps">
+                        <div class="mini-step">
+                            <code>2 ? 1 = True</code>
+                            <code>3 ? 2 = True</code>
+                            <code class="critical">2 ? 2 = False ← Key boundary!</code>
+                            <code>1 ? 2 = False</code>
+                        </div>
+                        <p class="example-conclusion">Only "greater than" fits all cases. No other interpretation works.</p>
+                        <p class="example-conclusion cn">只有"大于"符合所有情况，不存在其他可能的解释。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="codebook-links">
+                <a href="codebook-math.html" class="codebook-card">
+                    <div class="cb-icon">∑</div>
+                    <h3>Mathematics Codebooks</h3>
+                    <p class="cn-title">数学密码本</p>
+                    <p>Arithmetic, comparison, sets, exponents, unknowns</p>
+                    <p class="cn">运算、比较、集合、指数、未知数</p>
+                </a>
+
+                <a href="codebook-matter.html" class="codebook-card">
+                    <div class="cb-icon">⚛</div>
+                    <h3>Matter Codebooks</h3>
+                    <p class="cn-title">物质密码本</p>
+                    <p>Atoms, ions, nuclear fusion reactions</p>
+                    <p class="cn">原子、离子、核聚变反应</p>
+                </a>
+
+                <a href="codebook-physics.html" class="codebook-card">
+                    <div class="cb-icon">λ</div>
+                    <h3>Physics Codebooks</h3>
+                    <p class="cn-title">物理密码本</p>
+                    <p>Speed of light, Planck units derivations</p>
+                    <p class="cn">光速、普朗克单位推导</p>
+                </a>
+
+                <a href="codebook-quantities.html" class="codebook-card">
+                    <div class="cb-icon">△</div>
+                    <h3>Physical Quantities</h3>
+                    <p class="cn-title">物理量密码本</p>
+                    <p>Velocity definition, from △ to calculus</p>
+                    <p class="cn">速度定义，从△到微积分</p>
+                </a>
+
+                <a href="codebook-interrogatives.html" class="codebook-card">
+                    <div class="cb-icon">?</div>
+                    <h3>Interrogatives Codebooks</h3>
+                    <p class="cn-title">疑问词密码本</p>
+                    <p>0.51 solve — query → answer → self-verify</p>
+                    <p class="cn">0.51 求解——提问、应答、自证</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earth Coordinates Section -->
+    <section class="coordinates" id="coordinates">
+        <div class="container">
+            <span class="section-label">Earth Coordinates</span>
+            <h2 class="section-title">Our Address in the Cosmos</h2>
+            <p class="section-title-cn">我们在宇宙中的地址</p>
+
+            <div class="coordinates-content">
+                <div class="coord-visual">
+                    <div class="pulsar-map">
+                        <div class="earth-center"></div>
+                        <div class="pulsar-line" style="--angle: 15deg; --length: 80px;"></div>
+                        <div class="pulsar-line" style="--angle: 45deg; --length: 100px;"></div>
+                        <div class="pulsar-line" style="--angle: 78deg; --length: 60px;"></div>
+                        <div class="pulsar-line" style="--angle: 120deg; --length: 90px;"></div>
+                        <div class="pulsar-line" style="--angle: 156deg; --length: 75px;"></div>
+                        <div class="pulsar-line" style="--angle: 198deg; --length: 85px;"></div>
+                        <div class="pulsar-line" style="--angle: 234deg; --length: 70px;"></div>
+                        <div class="pulsar-line" style="--angle: 267deg; --length: 95px;"></div>
+                        <div class="pulsar-line" style="--angle: 312deg; --length: 65px;"></div>
+                        <div class="pulsar-line" style="--angle: 340deg; --length: 88px;"></div>
+                    </div>
+                </div>
+                <div class="coord-text">
+                    <h3>Finding Home Among the Stars</h3>
+                    <p class="cn-subtitle">在群星中找到家园</p>
+                    <p>
+                        How do you tell someone where you live when there are no shared street names,
+                        no common maps? You use the universe's own landmarks — <strong>pulsars</strong>,
+                        those cosmic lighthouses that spin with clockwork precision.
+                    </p>
+                    <p class="cn">
+                        当没有共同的街道名称、没有通用的地图时，你如何告诉别人你住在哪里？
+                        你使用宇宙自己的地标——<strong>脉冲星</strong>，那些以精确如钟表般旋转的宇宙灯塔。
+                    </p>
+                    <p>
+                        15 pulsars, each with a unique rotation period and distance, triangulate Earth's position.
+                        And for time? The <strong>Cosmic Microwave Background</strong> — the afterglow of the Big Bang —
+                        provides a universal clock, slowly cooling as the universe ages.
+                    </p>
+                    <p class="cn">
+                        15颗脉冲星，每颗都有独特的旋转周期和距离，三角定位出地球的位置。
+                        那时间呢？<strong>宇宙微波背景辐射</strong>——大爆炸的余辉——
+                        提供了一个宇宙时钟，随着宇宙衰老而缓慢冷却。
+                    </p>
+                    <a href="earth-coordinates.html" class="coord-link">
+                        Explore the Full Coordinate System →
+                        <span class="cn">探索完整坐标系统</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="philosophy">
+        <div class="container">
+            <span class="section-label">Philosophy</span>
+            <h2 class="section-title">Why We Reach for the Stars</h2>
+            <p class="section-title-cn">为何我们向往星辰</p>
+
+            <div class="philosophy-content">
+                <div class="philosophy-card main">
+                    <div class="philosophy-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a10 10 0 0 0 0 20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <div class="philosophy-main-text">
+                        <h3>The Human Spirit</h3>
+                        <p class="cn-title">人类精神</p>
+                        <p>
+                            This project is not just about science — it is about who we are as a species.
+                            We are beings who ask questions, who seek connection, who refuse to accept
+                            that we might be forever alone in the vast cosmic ocean.
+                        </p>
+                        <p class="cn">
+                            这个项目不仅仅关乎科学——它关乎我们作为一个物种的本质。
+                            我们是会提问的生命，渴望连接的生命，拒绝接受我们可能永远孤独于
+                            这浩瀚宇宙海洋中的生命。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="philosophy-cards-row">
+                    <div class="philosophy-card">
+                        <h3>Mathematics: The Universal Truth</h3>
+                        <p class="cn-title">数学：普遍真理</p>
+                        <p>1 + 1 = 2 everywhere in the universe. This simple equation is our bridge across the stars — the first handshake between civilizations.</p>
+                        <p class="cn">在宇宙的任何地方，1 + 1 = 2。这个简单的等式是我们跨越星际的桥梁——文明间的第一次握手。</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Physics: The Shared Experience</h3>
+                        <p class="cn-title">物理：共同经验</p>
+                        <p>Light travels at the same speed for all observers. Gravity bends spacetime the same way everywhere. These laws bind all intelligent beings.</p>
+                        <p class="cn">光对所有观察者以相同速度传播。引力在任何地方都以相同方式弯曲时空。这些定律连接所有智慧生命。</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <h3>Matter: The Common Ancestry</h3>
+                        <p class="cn-title">物质：共同起源</p>
+                        <p>Every atom in our bodies was forged in the heart of a star. We are literally made of stardust — as is any life that might be listening.</p>
+                        <p class="cn">我们身体中的每一个原子都是在恒星核心中锻造的。我们确实由星尘构成——任何可能在倾听的生命也是如此。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="philosophy-quote">
+                <blockquote>
+                    "The universe is under no obligation to make sense to you.
+                    But it does, and that is the most profound mystery."
+                </blockquote>
+                <cite>— Adapted from Neil deGrasse Tyson</cite>
+                <p class="quote-reflection">
+                    That the cosmos is comprehensible at all — that mathematics works,
+                    that physics has laws — is the foundation upon which this entire project rests.
+                    We bet that any mind capable of receiving our message shares this miracle with us.
+                </p>
+                <p class="quote-reflection cn">
+                    宇宙竟然是可以理解的——数学是有效的，物理是有规律的——
+                    这是整个项目的基础。我们相信，任何能够接收我们信息的智慧都与我们共享这个奇迹。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <span class="section-label">About This Project</span>
+            <h2 class="section-title">A Message to the Future</h2>
+            <p class="section-title-cn">致未来的信息</p>
+
+            <div class="about-content">
+                <p>
+                    "To Infinite and Beyond" is an ongoing project to design a complete,
+                    self-explanatory language system for potential interstellar communication.
+                    It combines rigorous scientific methodology with deep humanistic reflection
+                    on our place in the cosmos.
+                </p>
+                <p class="cn">
+                    "超越无限"是一个持续进行的项目，旨在设计一套完整的、自解释的
+                    语言系统，用于潜在的星际交流。它将严谨的科学方法论与对我们在宇宙中
+                    位置的深刻人文思考相结合。
+                </p>
+
+                <div class="project-stats">
+                    <div class="stat">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Mathematical Symbols<br>数学符号</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">118</span>
+                        <span class="stat-label">Elements Encoded<br>元素编码</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Physical Quantities<br>物理量</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Possibilities<br>无限可能</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
-    <div class="footer">
-      
-    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-symbol">∞</span>
+                    <span>To Infinite and Beyond</span>
+                </div>
+                <div class="footer-message">
+                    <p>"We are made of star-stuff. We are a way for the universe to know itself."</p>
+                    <p class="cn">"我们由星尘构成。我们是宇宙认识自己的一种方式。"</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 To Infinite and Beyond. For humanity, for the cosmos.</p>
+                <p class="cn">为人类，为宇宙。</p>
+            </div>
+        </div>
+    </footer>
 
-  </div>
-
-<script>
-// Teacher section toggle
-function toggleTeacher(btn) {
-  var content = document.getElementById('teacherContent');
-  var isOpen = content.classList.contains('open');
-  if (isOpen) {
-    content.classList.remove('open');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  } else {
-    content.classList.add('open');
-    btn.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-  }
-}
-
-// Page load fade-in
-document.addEventListener('DOMContentLoaded', function() {
-  document.body.style.opacity = '1';
-
-  // Scroll-reveal animation
-  var reveals = document.querySelectorAll('.reveal');
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  reveals.forEach(function(el, i) {
-    el.style.transitionDelay = (i * 0.1) + 's';
-    observer.observe(el);
-  });
-
-  // Card mouse-follow glow (matching school website interaction)
-  document.querySelectorAll('.module-card').forEach(function(card) {
-    card.addEventListener('mousemove', function(e) {
-      var rect = card.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      var glow = card.querySelector('.module-glow');
-      if (glow) {
-        glow.style.background = 'radial-gradient(circle at ' + x + 'px ' + y + 'px, rgba(0, 64, 154, 0.1) 0%, transparent 60%)';
-        glow.style.opacity = '1';
-      }
-    });
-    card.addEventListener('mouseleave', function() {
-      var glow = card.querySelector('.module-glow');
-      if (glow) {
-        glow.style.opacity = '0';
-      }
-    });
-  });
-});
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
